@@ -1,0 +1,17 @@
+{
+  "vehicle": {
+    "make": "honda",
+    "model": "civic",
+    "model_year": 2020
+  },
+  "schedule_type": "condition_based",
+  "source": {
+    "document": "2020 Honda Civic Sedan Owner's Manual",
+    "publication": "ATBA2020OM",
+    "url": "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATBA2020OM/enu/ATBA2020OM.PDF",
+    "pages": "549-553"
+  },
+  "rule": "Maintenance Minder: the vehicle computes when service is due from engine operating conditions and displays a code (main item A/B plus sub-items). There is no fixed mileage table.",
+  "status": "no fixed intervals published; the app must not compute mileage-based due dates for this vehicle",
+  "intervals": []
+}

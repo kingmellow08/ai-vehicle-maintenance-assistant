@@ -1,0 +1,6 @@
+**
+!application/
+!data/metadata/vehicles.yaml
+!data/metadata/schedules/
+application/**/__pycache__
+application/frontend

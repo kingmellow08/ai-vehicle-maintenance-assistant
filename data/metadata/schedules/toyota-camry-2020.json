@@ -1,0 +1,828 @@
+{
+  "vehicle": {
+    "make": "toyota",
+    "model": "camry",
+    "model_year": 2020
+  },
+  "schedule_type": "interval",
+  "source": {
+    "document": "2020 Toyota Camry Warranty & Maintenance Guide",
+    "publication": "T-MMS-20Camry",
+    "url": "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Camry/pdf/T-MMS-20Camry.pdf",
+    "pages": "39-53"
+  },
+  "rule": "Perform at the stated mileage or months, whichever comes first.",
+  "status": "machine-extracted (scripts/extract_schedule.py); spot-checked against pp.39, 42, 46 on 2026-11-26; owner review required before production use",
+  "intervals": [
+    {
+      "miles": 5000,
+      "months": 6,
+      "page": 39,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 10000,
+      "months": 12,
+      "page": 39,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 15000,
+      "months": 18,
+      "page": 40,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [
+        "Ball joints and dust covers",
+        "Exhaust pipes and mountings",
+        "Brake lines and hoses",
+        "Radiator and condenser",
+        "Drive shaft boots",
+        "Steering gear",
+        "Engine coolant",
+        "Steering linkage and boots"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect engine air filter",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 20000,
+      "months": 24,
+      "page": 41,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 25000,
+      "months": 30,
+      "page": 41,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 30000,
+      "months": 36,
+      "page": 42,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Replace cabin air filter",
+        "Replace engine air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Inspect wiper blades"
+      ],
+      "notes": [],
+      "inspect": [
+        "Automatic transmission fluid cooler hoses and connections",
+        "Automatic transmission for signs of leakage",
+        "Ball joints and dust covers",
+        "Brake lines and hoses",
+        "Brake linings/drums and brake pads/discs",
+        "Drive shaft boots",
+        "Engine coolant",
+        "Exhaust pipes and mountings",
+        "Fuel lines and connections, fuel tank band and fuel tank vapor vent system hoses",
+        "Fuel tank cap gasket",
+        "Radiator and condenser",
+        "Steering gear",
+        "Steering linkage and boots"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 35000,
+      "months": 42,
+      "page": 43,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": []
+      }
+    },
+    {
+      "miles": 40000,
+      "months": 48,
+      "page": 43,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 45000,
+      "months": 54,
+      "page": 44,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [
+        "Ball joints and dust covers",
+        "Brake lines and hoses",
+        "Drive shaft boots",
+        "Engine coolant",
+        "Exhaust pipes and mountings",
+        "Radiator and condenser",
+        "Steering gear",
+        "Steering linkage and boots"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect engine air filter",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 50000,
+      "months": 60,
+      "page": 45,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 55000,
+      "months": 66,
+      "page": 45,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 60000,
+      "months": 72,
+      "page": 46,
+      "items": [
+        "Replace cabin air filter",
+        "Replace engine air filter",
+        "Replace engine oil and oil filter",
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Replace spark plugs (2GR-FKS engine only)",
+        "Rotate tires",
+        "Inspect wiper blades"
+      ],
+      "notes": [],
+      "inspect": [
+        "Automatic transmission fluid cooler hoses and connections",
+        "Automatic transmission for signs of leakage",
+        "Ball joints and dust covers",
+        "Brake lines and hoses",
+        "Brake linings/drums and brake pads/discs",
+        "Drive belts",
+        "Drive shaft boots",
+        "Engine coolant",
+        "Exhaust pipes and mountings",
+        "Fuel lines and connections, fuel tank band and fuel tank vapor vent system hoses",
+        "Fuel tank cap gasket",
+        "Radiator and condenser",
+        "Steering gear",
+        "Steering linkage and boots"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace automatic transmission fluid",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace automatic transmission fluid"
+        ]
+      }
+    },
+    {
+      "miles": 65000,
+      "months": 78,
+      "page": 47,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": []
+      }
+    },
+    {
+      "miles": 70000,
+      "months": 84,
+      "page": 47,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 75000,
+      "months": 90,
+      "page": 48,
+      "items": [
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs",
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [
+        "Ball joints and dust covers",
+        "Exhaust pipes and mountings",
+        "Brake lines and hoses",
+        "Radiator and condenser",
+        "Drive belts",
+        "Steering gear",
+        "Drive shaft boots",
+        "Steering linkage and boots",
+        "Engine coolant"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect engine air filter",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 80000,
+      "months": 96,
+      "page": 49,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 85000,
+      "months": 102,
+      "page": 49,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 90000,
+      "months": 108,
+      "page": 50,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Replace cabin air filter",
+        "Replace engine air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Inspect wiper blades"
+      ],
+      "notes": [],
+      "inspect": [
+        "Automatic transmission fluid cooler hoses and connections",
+        "Automatic transmission for signs of leakage",
+        "Ball joints and dust covers",
+        "Brake lines and hoses",
+        "Brake linings/drums and brake pads/discs",
+        "Drive belts",
+        "Drive shaft boots",
+        "Engine coolant",
+        "Exhaust pipes and mountings",
+        "Fuel lines and connections, fuel tank band and fuel tank vapor vent system hoses",
+        "Fuel tank cap gasket",
+        "Radiator and condenser",
+        "Steering gear",
+        "Steering linkage and boots"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 95000,
+      "months": 114,
+      "page": 51,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": []
+      }
+    },
+    {
+      "miles": 100000,
+      "months": 120,
+      "page": 51,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine coolant",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 105000,
+      "months": 126,
+      "page": 52,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [
+        "Ball joints and dust covers",
+        "Exhaust pipes and mountings",
+        "Brake lines and hoses",
+        "Radiator and condenser",
+        "Drive belts",
+        "Steering gear",
+        "Drive shaft boots",
+        "Steering linkage and boots",
+        "Engine coolant"
+      ],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect engine air filter",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    },
+    {
+      "miles": 110000,
+      "months": 132,
+      "page": 53,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Replace cabin air filter",
+        "Replace engine oil and oil filter",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Tighten nuts and bolts on chassis and body"
+        ]
+      }
+    },
+    {
+      "miles": 115000,
+      "months": 138,
+      "page": 53,
+      "items": [
+        "Add Toyota EFI Tank Additive or equivalent (Hawaii, Puerto Rico and American Samoa only)",
+        "Check installation of driver's floor mat",
+        "Inspect and adjust all fluid levels",
+        "Inspect wiper blades",
+        "Rotate tires",
+        "Visually inspect brake linings/drums and brake pads/discs"
+      ],
+      "notes": [
+        "If 0W-16 (A25A-FKS engine only) or 0W-20 (2GR-FKS engine only) oil WAS NOT used at the last oil change, replace engine oil and oil filter."
+      ],
+      "inspect": [],
+      "special_conditions": {
+        "Driving on dirt roads or dusty roads": [
+          "Inspect ball joints and dust covers",
+          "Inspect drive shaft boots",
+          "Inspect engine air filter",
+          "Inspect steering linkage and boots",
+          "Replace engine oil and oil filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Driving while towing, using a car-top carrier, or heavy vehicle loading": [
+          "Replace engine oil and filter",
+          "Tighten nuts and bolts on chassis and body"
+        ],
+        "Repeated trips of less than five miles in temperatures below 32°F / 0°C": [
+          "Replace engine oil and oil filter"
+        ],
+        "Extensive idling and/or low speed driving for a long distance such as police, taxi or door-to-door delivery use": [
+          "Replace engine oil and oil filter"
+        ]
+      }
+    }
+  ]
+}

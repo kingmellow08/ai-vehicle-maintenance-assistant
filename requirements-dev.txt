@@ -1,0 +1,4 @@
+-r application/requirements.txt
+pytest>=9,<10
+ruff>=0.8
+moto[dynamodb]>=5,<6

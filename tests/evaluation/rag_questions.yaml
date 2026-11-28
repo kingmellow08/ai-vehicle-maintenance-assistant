@@ -1,0 +1,82 @@
+# Labelled retrieval questions for Phase 2a (chunking comparison).
+# expected.pages = PDF page numbers (1-based) where the answer is stated. Found by text search of
+# the extracted manuals on 2026-11-25 and spot-checked; a hit = any top-k chunk whose page range covers one.
+# expect_not_found = the documentation does not answer this; the guard should return nothing.
+questions:
+  # --- 2020 Toyota Camry: owner's manual -----------------------------------------------------
+  - id: camry-oil-capacity
+    vehicle: toyota-camry-2020
+    question: How much engine oil does my car take for an oil change with a new filter?
+    expected: {doc_type: owners_manual, pages: [548]}
+  - id: camry-oil-viscosity
+    vehicle: toyota-camry-2020
+    question: What oil viscosity should I use?
+    expected: {doc_type: owners_manual, pages: [548]}
+  - id: camry-fuel-octane
+    vehicle: toyota-camry-2020
+    question: What octane gasoline should I put in my car?
+    expected: {doc_type: owners_manual, pages: [547, 559, 561]}
+  - id: camry-tpms-init
+    vehicle: toyota-camry-2020
+    question: How do I initialize the tire pressure warning system after adjusting tire pressures?
+    expected: {doc_type: owners_manual, pages: [448, 451, 456, 459]}
+  - id: camry-check-engine
+    vehicle: toyota-camry-2020
+    question: What does it mean when the check engine light comes on?
+    expected: {doc_type: owners_manual, pages: [500, 505]}
+  - id: camry-tire-pressure
+    vehicle: toyota-camry-2020
+    question: What is the recommended cold tire inflation pressure?
+    # corrected 2026-11-26: spec tables per tire size are on pp.553-557 (563/569 were regex false positives)
+    expected: {doc_type: owners_manual, pages: [553, 554, 555, 556, 557]}
+  # --- 2020 Toyota Camry: warranty & maintenance guide ---------------------------------------
+  - id: camry-30k
+    vehicle: toyota-camry-2020
+    question: What maintenance is due at 30,000 miles?
+    expected: {doc_type: warranty_maintenance_guide, pages: [42]}
+  - id: camry-60k
+    vehicle: toyota-camry-2020
+    question: What maintenance is required at 60,000 miles?
+    expected: {doc_type: warranty_maintenance_guide, pages: [46]}
+  - id: camry-powertrain-warranty
+    vehicle: toyota-camry-2020
+    question: How long is the powertrain warranty coverage?
+    expected: {doc_type: warranty_maintenance_guide, pages: [11, 14, 18, 25]}
+  # --- 2020 Honda Civic Sedan -----------------------------------------------------------------
+  - id: civic-minder-codes
+    vehicle: honda-civic-2020
+    question: What do the Maintenance Minder codes A and B mean?
+    expected: {doc_type: owners_manual, pages: [550, 552, 553]}
+  - id: civic-oil-viscosity
+    vehicle: honda-civic-2020
+    question: What engine oil viscosity should I use?
+    expected: {doc_type: owners_manual, pages: [558, 567, 653, 655]}
+  - id: civic-fuel-octane
+    vehicle: honda-civic-2020
+    question: What octane fuel does my car need?
+    expected: {doc_type: owners_manual, pages: [27, 34, 540, 652, 654]}
+  - id: civic-low-oil-pressure
+    vehicle: honda-civic-2020
+    question: What should I do if the low oil pressure indicator comes on?
+    expected: {doc_type: owners_manual, pages: [81, 605, 636, 667]}
+  - id: civic-towing
+    vehicle: honda-civic-2020
+    question: Can I tow a trailer with my car?
+    expected: {doc_type: owners_manual, pages: [429, 433, 434, 435]}
+  # --- No answer in the documentation (must NOT be answered from model memory) ---------------
+  - id: camry-timing-belt
+    vehicle: toyota-camry-2020
+    question: When should I replace the timing belt?
+    expect_not_found: true
+  - id: camry-brake-cost
+    vehicle: toyota-camry-2020
+    question: How much does a brake pad replacement cost at the dealer?
+    expect_not_found: true
+  - id: civic-0-60
+    vehicle: honda-civic-2020
+    question: What is the 0 to 60 mph acceleration time?
+    expect_not_found: true
+  - id: civic-exhaust-upgrade
+    vehicle: honda-civic-2020
+    question: Which aftermarket exhaust gives the most horsepower?
+    expect_not_found: true

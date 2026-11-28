@@ -1,0 +1,339 @@
+{
+  "read-tools": [
+    {
+      "name": "get_vehicle_profile",
+      "description": "Get the selected vehicle's profile from the database: make, model, year, engine, current mileage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id"
+        ]
+      }
+    },
+    {
+      "name": "get_maintenance_history",
+      "description": "List recorded maintenance for the selected vehicle, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Optional ISO date lower bound (YYYY-MM-DD)."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Optional ISO date upper bound."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max records, 1-50."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id"
+        ]
+      }
+    },
+    {
+      "name": "get_last_service",
+      "description": "Most recent recorded service of one type for the selected vehicle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "service_type": {
+            "type": "string",
+            "description": "One of: oil_change, tire_rotation, cabin_air_filter, engine_air_filter, spark_plugs, engine_coolant, brake_inspection, brake_pads, wiper_blades, fluid_check, battery, tires, inspection, other."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id",
+          "service_type"
+        ]
+      }
+    },
+    {
+      "name": "calculate_maintenance_expenses",
+      "description": "Exact maintenance spending between two ISO dates (inclusive), computed in code. Never estimate spending yourself.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD."
+          },
+          "all_vehicles": {
+            "type": "boolean",
+            "description": "true = across all the user's vehicles; false = selected vehicle only."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id",
+          "start_date",
+          "end_date"
+        ]
+      }
+    },
+    {
+      "name": "calculate_upcoming_maintenance",
+      "description": "Manufacturer-scheduled services with manual page citations. Use for 'what is due at X miles' (set at_miles) and 'what should I do next'. Never derive intervals from search results or memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "lookahead_miles": {
+            "type": "integer",
+            "description": "How far ahead to list scheduled services (default 5000)."
+          },
+          "at_miles": {
+            "type": "integer",
+            "description": "Set when the user asks about a specific mileage; returns that milestone's list."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id"
+        ]
+      }
+    }
+  ],
+  "write-proposals": [
+    {
+      "name": "register_vehicle",
+      "description": "PROPOSE registering a new vehicle. Saves nothing: the user must confirm in the app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "make": {
+            "type": "string",
+            "description": "e.g. Toyota."
+          },
+          "model": {
+            "type": "string",
+            "description": "e.g. Camry."
+          },
+          "model_year": {
+            "type": "integer",
+            "description": "e.g. 2020."
+          },
+          "current_mileage": {
+            "type": "integer",
+            "description": "Odometer reading."
+          },
+          "trim": {
+            "type": "string",
+            "description": "Optional trim."
+          },
+          "engine": {
+            "type": "string",
+            "description": "Optional engine code, e.g. A25A-FKS."
+          }
+        },
+        "required": [
+          "user_id",
+          "make",
+          "model",
+          "model_year",
+          "current_mileage"
+        ]
+      }
+    },
+    {
+      "name": "update_vehicle_mileage",
+      "description": "PROPOSE updating the selected vehicle's odometer reading (cannot decrease). Saves nothing until confirmed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "new_mileage": {
+            "type": "integer",
+            "description": "New odometer reading."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id",
+          "new_mileage"
+        ]
+      }
+    },
+    {
+      "name": "add_maintenance_record",
+      "description": "PROPOSE recording a completed maintenance service. Saves nothing: the user must confirm in the app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "service_type": {
+            "type": "string",
+            "description": "One of: oil_change, tire_rotation, cabin_air_filter, engine_air_filter, spark_plugs, engine_coolant, brake_inspection, brake_pads, wiper_blades, fluid_check, battery, tires, inspection, other."
+          },
+          "service_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, not in the future."
+          },
+          "mileage": {
+            "type": "integer",
+            "description": "Odometer reading at the service."
+          },
+          "cost": {
+            "type": "string",
+            "description": "Amount as a decimal string, e.g. \"75.00\"."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code, default USD."
+          },
+          "service_provider": {
+            "type": "string",
+            "description": "Optional shop name."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Optional short notes."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id",
+          "service_type",
+          "service_date",
+          "mileage",
+          "cost"
+        ]
+      }
+    },
+    {
+      "name": "create_maintenance_reminder",
+      "description": "PROPOSE a reminder for the selected vehicle by date and/or mileage. Saves nothing until confirmed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Owner of the data. Set automatically by the application; any value you provide is replaced."
+          },
+          "vehicle_id": {
+            "type": "string",
+            "description": "Selected vehicle. Set automatically by the application; any value you provide is replaced."
+          },
+          "service_type": {
+            "type": "string",
+            "description": "One of: oil_change, tire_rotation, cabin_air_filter, engine_air_filter, spark_plugs, engine_coolant, brake_inspection, brake_pads, wiper_blades, fluid_check, battery, tires, inspection, other."
+          },
+          "due_date": {
+            "type": "string",
+            "description": "Optional YYYY-MM-DD."
+          },
+          "due_mileage": {
+            "type": "integer",
+            "description": "Optional odometer reading."
+          },
+          "note": {
+            "type": "string",
+            "description": "Optional short note."
+          }
+        },
+        "required": [
+          "user_id",
+          "vehicle_id",
+          "service_type"
+        ]
+      }
+    }
+  ],
+  "recalls": [
+    {
+      "name": "get_vehicle_recalls",
+      "description": "NHTSA recall campaigns for a make, model and model year. Results do NOT confirm that this specific vehicle is affected; always tell the user to check their VIN at https://www.nhtsa.gov/recalls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "make": {
+            "type": "string",
+            "description": "Vehicle make, e.g. Toyota."
+          },
+          "model": {
+            "type": "string",
+            "description": "Vehicle model, e.g. Camry."
+          },
+          "model_year": {
+            "type": "integer",
+            "description": "Model year, e.g. 2020."
+          }
+        },
+        "required": [
+          "make",
+          "model",
+          "model_year"
+        ]
+      }
+    }
+  ]
+}

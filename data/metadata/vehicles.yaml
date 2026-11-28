@@ -1,0 +1,43 @@
+# Corpus vehicles for Phase 2 (RAG). Single source of truth: change vehicles here.
+# Metadata values are normalized lowercase and are what the KB filter matches on
+# (make / model / model_year come from the DynamoDB vehicle record at query time).
+#
+# Why these two:
+#  - Toyota publishes FIXED-interval schedules (separate Warranty & Maintenance Guide).
+#  - Honda uses Maintenance Minder (condition-based, no fixed mileage table). This tests
+#    that the agent refuses to INVENT intervals when the manual doesn't state them.
+
+vehicles:
+  - id: toyota-camry-2020
+    make: toyota
+    model: camry
+    model_year: 2020
+    market: us
+    is_synthetic: false
+    documents:
+      - doc_type: owners_manual
+        source: "https://assets.sia.toyota.com/publications/en/om-s/OM06158U/pdf/OM06158U.pdf"
+      - doc_type: warranty_maintenance_guide
+        source: "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Camry/pdf/T-MMS-20Camry.pdf"
+
+  - id: honda-civic-2020
+    make: honda
+    model: civic
+    model_year: 2020
+    market: us
+    is_synthetic: false
+    documents:
+      - doc_type: owners_manual
+        source: "https://content.services.honda.com/rjanisis/pubs/OM/AH/ATBA2020OM/enu/ATBA2020OM.PDF"
+
+  # DECOY: same make/model as above, different year, clearly synthetic.
+  # Deliberately contains DIFFERENT (fictional) values so a wrong-vehicle retrieval is detectable.
+  - id: toyota-camry-2023-synthetic
+    make: toyota
+    model: camry
+    model_year: 2023
+    market: us
+    is_synthetic: true
+    documents:
+      - doc_type: owners_manual
+        source: "data/manuals/synthetic/toyota-camry-2023-SYNTHETIC.md (generated in Phase 2)"

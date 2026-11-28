@@ -1,0 +1,1406 @@
+module.docs_bucket.data.aws_region.current: Reading...
+module.iam.data.aws_region.current: Reading...
+module.iam.data.aws_partition.current: Reading...
+module.docs_bucket.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.iam.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.iam.data.aws_partition.current: Read complete after 0s [id=aws]
+module.docs_bucket.data.aws_caller_identity.current: Reading...
+module.docs_bucket.data.aws_partition.current: Reading...
+module.iam.data.aws_caller_identity.current: Reading...
+module.iam.data.aws_iam_policy_document.lambda_trust: Reading...
+module.docs_bucket.data.aws_partition.current: Read complete after 0s [id=aws]
+module.iam.data.aws_iam_policy_document.lambda_trust: Read complete after 0s [id=2690255455]
+module.docs_bucket.data.aws_caller_identity.current: Read complete after 0s [id=<ACCOUNT_ID>]
+module.iam.data.aws_caller_identity.current: Read complete after 1s [id=<ACCOUNT_ID>]
+module.iam.data.aws_iam_policy_document.agentcore_runtime_trust: Reading...
+module.iam.data.aws_iam_policy_document.agentcore_runtime_trust: Read complete after 0s [id=1332573927]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # module.budgets.aws_budgets_budget.monthly_cost will be created
+  + resource "aws_budgets_budget" "monthly_cost" {
+      + account_id        = (known after apply)
+      + arn               = (known after apply)
+      + budget_type       = "COST"
+      + id                = (known after apply)
+      + limit_amount      = "25.00"
+      + limit_unit        = "USD"
+      + name              = "avma-dev-monthly-cost"
+      + name_prefix       = (known after apply)
+      + tags_all          = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + time_period_end   = "2087-06-15_00:00"
+      + time_period_start = (known after apply)
+      + time_unit         = "MONTHLY"
+
+      + cost_filter (known after apply)
+
+      + cost_types (known after apply)
+
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+    }
+
+  # module.cloudwatch.aws_cloudwatch_log_group.this["application"] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = "STANDARD"
+      + name                        = "/avma/dev/application"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "LogicalName" = "application"
+        }
+      + tags_all                    = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LogicalName" = "application"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+    }
+
+  # module.cloudwatch.aws_cloudwatch_log_group.this["lambda_action_executor"] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = "STANDARD"
+      + name                        = "/aws/lambda/avma-dev-action-executor"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "LogicalName" = "lambda_action_executor"
+        }
+      + tags_all                    = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LogicalName" = "lambda_action_executor"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+    }
+
+  # module.cloudwatch.aws_cloudwatch_log_group.this["lambda_read_tools"] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = "STANDARD"
+      + name                        = "/aws/lambda/avma-dev-vehicle-read-tools"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "LogicalName" = "lambda_read_tools"
+        }
+      + tags_all                    = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LogicalName" = "lambda_read_tools"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+    }
+
+  # module.cloudwatch.aws_cloudwatch_log_group.this["lambda_recall_tool"] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = "STANDARD"
+      + name                        = "/aws/lambda/avma-dev-recall-tool"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "LogicalName" = "lambda_recall_tool"
+        }
+      + tags_all                    = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LogicalName" = "lambda_recall_tool"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+    }
+
+  # module.cloudwatch.aws_cloudwatch_log_group.this["lambda_write_proposals"] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = "STANDARD"
+      + name                        = "/aws/lambda/avma-dev-vehicle-write-proposals"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags                        = {
+          + "LogicalName" = "lambda_write_proposals"
+        }
+      + tags_all                    = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LogicalName" = "lambda_write_proposals"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+    }
+
+  # module.docs_bucket.data.aws_iam_policy_document.bucket will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "bucket" {
+      + id                      = (known after apply)
+      + json                    = (known after apply)
+      + minified_json           = (known after apply)
+      + source_policy_documents = []
+
+      + statement {
+          + actions   = [
+              + "s3:*",
+            ]
+          + effect    = "Deny"
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "DenyInsecureTransport"
+
+          + condition {
+              + test     = "Bool"
+              + values   = [
+                  + "false",
+                ]
+              + variable = "aws:SecureTransport"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "*",
+                ]
+              + type        = "*"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "s3:*",
+            ]
+          + effect    = "Deny"
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "DenyOutdatedTLS"
+
+          + condition {
+              + test     = "NumericLessThan"
+              + values   = [
+                  + "1.2",
+                ]
+              + variable = "s3:TlsVersion"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "*",
+                ]
+              + type        = "*"
+            }
+        }
+    }
+
+  # module.docs_bucket.aws_s3_bucket.this will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "avma-dev-docs-<ACCOUNT_ID>-us-east-1"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "Name"    = "avma-dev-docs-<ACCOUNT_ID>-us-east-1"
+          + "Purpose" = "vehicle-documentation"
+        }
+      + tags_all                    = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "avma-dev-docs-<ACCOUNT_ID>-us-east-1"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Purpose"     = "vehicle-documentation"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.docs_bucket.aws_s3_bucket_lifecycle_configuration.this will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + region                                 = "us-east-1"
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "abort-incomplete-multipart-uploads"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+      + rule {
+          + id     = "expire-noncurrent-versions"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 30
+            }
+        }
+    }
+
+  # module.docs_bucket.aws_s3_bucket_ownership_controls.this will be created
+  + resource "aws_s3_bucket_ownership_controls" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+
+  # module.docs_bucket.aws_s3_bucket_policy.this will be created
+  + resource "aws_s3_bucket_policy" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+      + region = "us-east-1"
+    }
+
+  # module.docs_bucket.aws_s3_bucket_public_access_block.this will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+
+  # module.docs_bucket.aws_s3_bucket_server_side_encryption_configuration.this will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = false
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # module.docs_bucket.aws_s3_bucket_versioning.this will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.dynamodb.aws_dynamodb_table.this["maintenance-records"] will be created
+  + resource "aws_dynamodb_table" "this" {
+      + arn                         = (known after apply)
+      + billing_mode                = "PAY_PER_REQUEST"
+      + deletion_protection_enabled = false
+      + hash_key                    = "vehicle_id"
+      + id                          = (known after apply)
+      + name                        = "avma-dev-maintenance-records"
+      + range_key                   = "record_sk"
+      + read_capacity               = (known after apply)
+      + region                      = "us-east-1"
+      + stream_arn                  = (known after apply)
+      + stream_label                = (known after apply)
+      + stream_view_type            = (known after apply)
+      + tags                        = {
+          + "LogicalTable" = "maintenance-records"
+          + "Name"         = "avma-dev-maintenance-records"
+        }
+      + tags_all                    = {
+          + "CostCenter"   = "learning"
+          + "Environment"  = "dev"
+          + "LogicalTable" = "maintenance-records"
+          + "ManagedBy"    = "terraform"
+          + "Name"         = "avma-dev-maintenance-records"
+          + "Owner"        = "platform"
+          + "Project"      = "avma"
+          + "Repository"   = "ai-vehicle-maintenance-assistant"
+        }
+      + write_capacity              = (known after apply)
+
+      + attribute {
+          + name = "record_sk"
+          + type = "S"
+        }
+      + attribute {
+          + name = "service_date"
+          + type = "S"
+        }
+      + attribute {
+          + name = "vehicle_id"
+          + type = "S"
+        }
+      + attribute {
+          + name = "vehicle_service"
+          + type = "S"
+        }
+
+      + global_secondary_index {
+          + hash_key           = (known after apply)
+          + name               = "by-service-type"
+          + non_key_attributes = []
+          + projection_type    = "ALL"
+          + read_capacity      = (known after apply)
+          + write_capacity     = (known after apply)
+            # (1 unchanged attribute hidden)
+
+          + key_schema {
+              + attribute_name = "vehicle_service"
+              + key_type       = "HASH"
+            }
+          + key_schema {
+              + attribute_name = "service_date"
+              + key_type       = "RANGE"
+            }
+
+          + warm_throughput (known after apply)
+        }
+
+      + global_table_witness (known after apply)
+
+      + point_in_time_recovery {
+          + enabled                 = true
+          + recovery_period_in_days = 7
+        }
+
+      + server_side_encryption {
+          + enabled     = false
+          + kms_key_arn = (known after apply)
+        }
+
+      + ttl (known after apply)
+
+      + warm_throughput (known after apply)
+    }
+
+  # module.dynamodb.aws_dynamodb_table.this["pending-actions"] will be created
+  + resource "aws_dynamodb_table" "this" {
+      + arn                         = (known after apply)
+      + billing_mode                = "PAY_PER_REQUEST"
+      + deletion_protection_enabled = false
+      + hash_key                    = "action_id"
+      + id                          = (known after apply)
+      + name                        = "avma-dev-pending-actions"
+      + read_capacity               = (known after apply)
+      + region                      = "us-east-1"
+      + stream_arn                  = (known after apply)
+      + stream_label                = (known after apply)
+      + stream_view_type            = (known after apply)
+      + tags                        = {
+          + "LogicalTable" = "pending-actions"
+          + "Name"         = "avma-dev-pending-actions"
+        }
+      + tags_all                    = {
+          + "CostCenter"   = "learning"
+          + "Environment"  = "dev"
+          + "LogicalTable" = "pending-actions"
+          + "ManagedBy"    = "terraform"
+          + "Name"         = "avma-dev-pending-actions"
+          + "Owner"        = "platform"
+          + "Project"      = "avma"
+          + "Repository"   = "ai-vehicle-maintenance-assistant"
+        }
+      + write_capacity              = (known after apply)
+
+      + attribute {
+          + name = "action_id"
+          + type = "S"
+        }
+
+      + global_secondary_index (known after apply)
+
+      + global_table_witness (known after apply)
+
+      + point_in_time_recovery {
+          + enabled                 = true
+          + recovery_period_in_days = 7
+        }
+
+      + server_side_encryption {
+          + enabled     = false
+          + kms_key_arn = (known after apply)
+        }
+
+      + ttl {
+          + attribute_name = "expires_at"
+          + enabled        = true
+        }
+
+      + warm_throughput (known after apply)
+    }
+
+  # module.dynamodb.aws_dynamodb_table.this["reminders"] will be created
+  + resource "aws_dynamodb_table" "this" {
+      + arn                         = (known after apply)
+      + billing_mode                = "PAY_PER_REQUEST"
+      + deletion_protection_enabled = false
+      + hash_key                    = "vehicle_id"
+      + id                          = (known after apply)
+      + name                        = "avma-dev-reminders"
+      + range_key                   = "reminder_id"
+      + read_capacity               = (known after apply)
+      + region                      = "us-east-1"
+      + stream_arn                  = (known after apply)
+      + stream_label                = (known after apply)
+      + stream_view_type            = (known after apply)
+      + tags                        = {
+          + "LogicalTable" = "reminders"
+          + "Name"         = "avma-dev-reminders"
+        }
+      + tags_all                    = {
+          + "CostCenter"   = "learning"
+          + "Environment"  = "dev"
+          + "LogicalTable" = "reminders"
+          + "ManagedBy"    = "terraform"
+          + "Name"         = "avma-dev-reminders"
+          + "Owner"        = "platform"
+          + "Project"      = "avma"
+          + "Repository"   = "ai-vehicle-maintenance-assistant"
+        }
+      + write_capacity              = (known after apply)
+
+      + attribute {
+          + name = "open_due_date"
+          + type = "S"
+        }
+      + attribute {
+          + name = "reminder_id"
+          + type = "S"
+        }
+      + attribute {
+          + name = "vehicle_id"
+          + type = "S"
+        }
+
+      + global_secondary_index {
+          + hash_key           = (known after apply)
+          + name               = "open-by-due-date"
+          + non_key_attributes = []
+          + projection_type    = "ALL"
+          + read_capacity      = (known after apply)
+          + write_capacity     = (known after apply)
+            # (1 unchanged attribute hidden)
+
+          + key_schema {
+              + attribute_name = "vehicle_id"
+              + key_type       = "HASH"
+            }
+          + key_schema {
+              + attribute_name = "open_due_date"
+              + key_type       = "RANGE"
+            }
+
+          + warm_throughput (known after apply)
+        }
+
+      + global_table_witness (known after apply)
+
+      + point_in_time_recovery {
+          + enabled                 = true
+          + recovery_period_in_days = 7
+        }
+
+      + server_side_encryption {
+          + enabled     = false
+          + kms_key_arn = (known after apply)
+        }
+
+      + ttl (known after apply)
+
+      + warm_throughput (known after apply)
+    }
+
+  # module.dynamodb.aws_dynamodb_table.this["vehicles"] will be created
+  + resource "aws_dynamodb_table" "this" {
+      + arn                         = (known after apply)
+      + billing_mode                = "PAY_PER_REQUEST"
+      + deletion_protection_enabled = false
+      + hash_key                    = "user_id"
+      + id                          = (known after apply)
+      + name                        = "avma-dev-vehicles"
+      + range_key                   = "vehicle_id"
+      + read_capacity               = (known after apply)
+      + region                      = "us-east-1"
+      + stream_arn                  = (known after apply)
+      + stream_label                = (known after apply)
+      + stream_view_type            = (known after apply)
+      + tags                        = {
+          + "LogicalTable" = "vehicles"
+          + "Name"         = "avma-dev-vehicles"
+        }
+      + tags_all                    = {
+          + "CostCenter"   = "learning"
+          + "Environment"  = "dev"
+          + "LogicalTable" = "vehicles"
+          + "ManagedBy"    = "terraform"
+          + "Name"         = "avma-dev-vehicles"
+          + "Owner"        = "platform"
+          + "Project"      = "avma"
+          + "Repository"   = "ai-vehicle-maintenance-assistant"
+        }
+      + write_capacity              = (known after apply)
+
+      + attribute {
+          + name = "user_id"
+          + type = "S"
+        }
+      + attribute {
+          + name = "vehicle_id"
+          + type = "S"
+        }
+
+      + global_secondary_index (known after apply)
+
+      + global_table_witness (known after apply)
+
+      + point_in_time_recovery {
+          + enabled                 = true
+          + recovery_period_in_days = 7
+        }
+
+      + server_side_encryption {
+          + enabled     = false
+          + kms_key_arn = (known after apply)
+        }
+
+      + ttl (known after apply)
+
+      + warm_throughput (known after apply)
+    }
+
+  # module.ecr.aws_ecr_lifecycle_policy.this will be created
+  + resource "aws_ecr_lifecycle_policy" "this" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Expire untagged images (failed/partial pushes)"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber = 1
+                          + countType   = "sinceImagePushed"
+                          + countUnit   = "days"
+                          + tagStatus   = "untagged"
+                        }
+                    },
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep only the most recent images"
+                      + rulePriority = 2
+                      + selection    = {
+                          + countNumber = 5
+                          + countType   = "imageCountMoreThan"
+                          + tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        )
+      + region      = "us-east-1"
+      + registry_id = (known after apply)
+      + repository  = "avma-dev-agent"
+    }
+
+  # module.ecr.aws_ecr_repository.this will be created
+  + resource "aws_ecr_repository" "this" {
+      + arn                  = (known after apply)
+      + force_delete         = true
+      + id                   = (known after apply)
+      + image_tag_mutability = "IMMUTABLE"
+      + name                 = "avma-dev-agent"
+      + region               = "us-east-1"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags                 = {
+          + "Name" = "avma-dev-agent"
+        }
+      + tags_all             = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "avma-dev-agent"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+
+      + encryption_configuration {
+          + encryption_type = "AES256"
+          + kms_key         = (known after apply)
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.action_executor will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "action_executor" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "dynamodb:GetItem",
+              + "dynamodb:UpdateItem",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ConsumePendingAction"
+        }
+      + statement {
+          + actions   = [
+              + "dynamodb:ConditionCheckItem",
+              + "dynamodb:GetItem",
+              + "dynamodb:PutItem",
+              + "dynamodb:UpdateItem",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "WriteVehicles"
+        }
+      + statement {
+          + actions   = [
+              + "dynamodb:ConditionCheckItem",
+              + "dynamodb:PutItem",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "WriteRecordsAndReminders"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.agentcore_runtime will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "agentcore_runtime" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "ecr:BatchGetImage",
+              + "ecr:GetDownloadUrlForLayer",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ECRImageAccess"
+        }
+      + statement {
+          + actions   = [
+              + "ecr:GetAuthorizationToken",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "ECRTokenAccess"
+        }
+      + statement {
+          + actions   = [
+              + "logs:CreateLogGroup",
+              + "logs:DescribeLogStreams",
+            ]
+          + resources = [
+              + "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/aws/bedrock-agentcore/runtimes/avma_dev*",
+            ]
+          + sid       = "RuntimeLogGroups"
+        }
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/aws/bedrock-agentcore/runtimes/avma_dev*:log-stream:*",
+            ]
+          + sid       = "RuntimeLogStreams"
+        }
+      + statement {
+          + actions   = [
+              + "logs:DescribeLogGroups",
+            ]
+          + resources = [
+              + "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:*",
+            ]
+          + sid       = "DescribeLogGroups"
+        }
+      + statement {
+          + actions   = [
+              + "xray:GetSamplingRules",
+              + "xray:GetSamplingTargets",
+              + "xray:PutTelemetryRecords",
+              + "xray:PutTraceSegments",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "XRayTracing"
+        }
+      + statement {
+          + actions   = [
+              + "cloudwatch:PutMetricData",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "PutAgentMetrics"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "bedrock-agentcore",
+                  + "AVMA",
+                ]
+              + variable = "cloudwatch:namespace"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "bedrock-agentcore:GetWorkloadAccessToken",
+              + "bedrock-agentcore:GetWorkloadAccessTokenForJWT",
+              + "bedrock-agentcore:GetWorkloadAccessTokenForUserId",
+            ]
+          + resources = [
+              + "arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:workload-identity-directory/default",
+              + "arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:workload-identity-directory/default/workload-identity/avma_dev*",
+            ]
+          + sid       = "GetAgentAccessToken"
+        }
+      + statement {
+          + actions   = [
+              + "bedrock:InvokeModel",
+              + "bedrock:InvokeModelWithResponseStream",
+            ]
+          + resources = [
+              + "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5",
+              + "arn:aws:bedrock:*::foundation-model/anthropic.claude-opus-5-5",
+              + "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.anthropic.claude-haiku-5-5",
+              + "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.anthropic.claude-opus-5-5",
+            ]
+          + sid       = "BedrockModelInvocation"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.lambda_base["action_executor"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "lambda_base" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "OwnLogGroupOnly"
+        }
+      + statement {
+          + actions   = [
+              + "xray:PutTelemetryRecords",
+              + "xray:PutTraceSegments",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "XRayTracing"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.lambda_base["read_tools"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "lambda_base" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "OwnLogGroupOnly"
+        }
+      + statement {
+          + actions   = [
+              + "xray:PutTelemetryRecords",
+              + "xray:PutTraceSegments",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "XRayTracing"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.lambda_base["recall_tool"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "lambda_base" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "OwnLogGroupOnly"
+        }
+      + statement {
+          + actions   = [
+              + "xray:PutTelemetryRecords",
+              + "xray:PutTraceSegments",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "XRayTracing"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.lambda_base["write_proposals"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "lambda_base" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "OwnLogGroupOnly"
+        }
+      + statement {
+          + actions   = [
+              + "xray:PutTelemetryRecords",
+              + "xray:PutTraceSegments",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "XRayTracing"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.read_tools will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "read_tools" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "dynamodb:BatchGetItem",
+              + "dynamodb:GetItem",
+              + "dynamodb:Query",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+              + (known after apply),
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "ReadVehicleData"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.write_proposals will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "write_proposals" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "dynamodb:GetItem",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "VerifyOwnership"
+        }
+      + statement {
+          + actions   = [
+              + "dynamodb:PutItem",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "CreatePendingAction"
+        }
+    }
+
+  # module.iam.aws_iam_role.agentcore_runtime will be created
+  + resource "aws_iam_role" "agentcore_runtime" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Condition = {
+                          + ArnLike      = {
+                              + "aws:SourceArn" = "arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:*"
+                            }
+                          + StringEquals = {
+                              + "aws:SourceAccount" = "<ACCOUNT_ID>"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "bedrock-agentcore.amazonaws.com"
+                        }
+                      + Sid       = "AssumeRolePolicy"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Execution role for the AVMA agent hosted on Bedrock AgentCore Runtime"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "avma-dev-agentcore-runtime"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.lambda["action_executor"] will be created
+  + resource "aws_iam_role" "lambda" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Execution role for the action_executor Lambda"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "avma-dev-lambda-action-executor"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "LambdaRole" = "action_executor"
+        }
+      + tags_all              = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LambdaRole"  = "action_executor"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.lambda["read_tools"] will be created
+  + resource "aws_iam_role" "lambda" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Execution role for the read_tools Lambda"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "avma-dev-lambda-read-tools"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "LambdaRole" = "read_tools"
+        }
+      + tags_all              = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LambdaRole"  = "read_tools"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.lambda["recall_tool"] will be created
+  + resource "aws_iam_role" "lambda" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Execution role for the recall_tool Lambda"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "avma-dev-lambda-recall-tool"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "LambdaRole" = "recall_tool"
+        }
+      + tags_all              = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LambdaRole"  = "recall_tool"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.lambda["write_proposals"] will be created
+  + resource "aws_iam_role" "lambda" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Execution role for the write_proposals Lambda"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "avma-dev-lambda-write-proposals"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "LambdaRole" = "write_proposals"
+        }
+      + tags_all              = {
+          + "CostCenter"  = "learning"
+          + "Environment" = "dev"
+          + "LambdaRole"  = "write_proposals"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "platform"
+          + "Project"     = "avma"
+          + "Repository"  = "ai-vehicle-maintenance-assistant"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.agentcore_runtime will be created
+  + resource "aws_iam_role_policy" "agentcore_runtime" {
+      + id          = (known after apply)
+      + name        = "agentcore-runtime-base"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_base["action_executor"] will be created
+  + resource "aws_iam_role_policy" "lambda_base" {
+      + id          = (known after apply)
+      + name        = "base"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_base["read_tools"] will be created
+  + resource "aws_iam_role_policy" "lambda_base" {
+      + id          = (known after apply)
+      + name        = "base"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_base["recall_tool"] will be created
+  + resource "aws_iam_role_policy" "lambda_base" {
+      + id          = (known after apply)
+      + name        = "base"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_base["write_proposals"] will be created
+  + resource "aws_iam_role_policy" "lambda_base" {
+      + id          = (known after apply)
+      + name        = "base"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_data["action_executor"] will be created
+  + resource "aws_iam_role_policy" "lambda_data" {
+      + id          = (known after apply)
+      + name        = "data-access"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_data["read_tools"] will be created
+  + resource "aws_iam_role_policy" "lambda_data" {
+      + id          = (known after apply)
+      + name        = "data-access"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.lambda_data["write_proposals"] will be created
+  + resource "aws_iam_role_policy" "lambda_data" {
+      + id          = (known after apply)
+      + name        = "data-access"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+Plan: 32 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + agentcore_runtime_role_arn = (known after apply)
+  + budget_name                = "avma-dev-monthly-cost"
+  + docs_bucket_name           = (known after apply)
+  + dynamodb_table_names       = {
+      + maintenance-records = "avma-dev-maintenance-records"
+      + pending-actions     = "avma-dev-pending-actions"
+      + reminders           = "avma-dev-reminders"
+      + vehicles            = "avma-dev-vehicles"
+    }
+  + ecr_repository_url         = (known after apply)
+  + lambda_function_names      = {
+      + action_executor = "avma-dev-action-executor"
+      + read_tools      = "avma-dev-vehicle-read-tools"
+      + recall_tool     = "avma-dev-recall-tool"
+      + write_proposals = "avma-dev-vehicle-write-proposals"
+    }
+  + lambda_role_arns           = {
+      + action_executor = (known after apply)
+      + read_tools      = (known after apply)
+      + recall_tool     = (known after apply)
+      + write_proposals = (known after apply)
+    }
+  + log_group_names            = {
+      + application            = "/avma/dev/application"
+      + lambda_action_executor = "/aws/lambda/avma-dev-action-executor"
+      + lambda_read_tools      = "/aws/lambda/avma-dev-vehicle-read-tools"
+      + lambda_recall_tool     = "/aws/lambda/avma-dev-recall-tool"
+      + lambda_write_proposals = "/aws/lambda/avma-dev-vehicle-write-proposals"
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

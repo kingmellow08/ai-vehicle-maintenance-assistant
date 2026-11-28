@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials*
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+*.tfplan
+tfplan*
+.terraform.tfstate.lock.info
+override.tf
+override.tf.json
+*_override.tf
+
+# Data — real manuals are copyrighted, never commit
+data/manuals/*
+!data/manuals/.gitkeep
+!data/manuals/synthetic/
+data/manuals/synthetic/*
+!data/manuals/synthetic/*.md
+
+# Build artifacts
+*.zip
+.build/
+
+# Eval run outputs (commit curated reports only)
+tests/evaluation/runs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Backend config contains account ID
+**/backend.hcl
+
+# Extracted text cache (derived from copyrighted manuals)
+data/cache/

@@ -1,0 +1,34 @@
+# Provenance of locally stored manuals (PDFs are gitignored, never redistributed).
+# Downloaded 2026-11-25 from official manufacturer hosts only. Each was verified against
+# the manufacturer's own model-year page before being accepted.
+documents:
+  - vehicle_id: toyota-camry-2020
+    doc_type: owners_manual
+    publication: OM06158U
+    file: data/manuals/toyota-camry-2020/2020-camry-owners-manual.pdf
+    source_url: https://assets.sia.toyota.com/publications/en/om-s/OM06158U/pdf/OM06158U.pdf
+    listing_page: https://www.toyota.com/owners/warranty-owners-manuals/vehicle/camry/2020
+    pages: 620
+    sha256: c6ca4a18ab277a52488fe6692f61801665db40f41db21347b4007bc4959f5b8d
+    verified: true   # toyota.com 2020 Camry page lists "Toyota 2020 Camry Owner's Manual (OM06158U)"; PDF created 2020-03-31
+
+  - vehicle_id: toyota-camry-2020
+    doc_type: warranty_maintenance_guide
+    publication: T-MMS-20Camry
+    file: data/manuals/toyota-camry-2020/2020-camry-warranty-maintenance-guide.pdf
+    source_url: https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Camry/pdf/T-MMS-20Camry.pdf
+    pages: 66
+    sha256: e835c32d521ac4ddc0a7992719ff09162c6083bbf2730a191ee9e12a66bc8013
+    verified: true   # cover "WARRANTY & MAINTENANCE GUIDE 2020"; non-AWD Camry edition
+
+  - vehicle_id: honda-civic-2020
+    doc_type: owners_manual
+    publication: ATBA2020OM (31TBA6401)
+    file: data/manuals/honda-civic-2020/2020-civic-sedan-owners-manual.pdf
+    source_url: https://content.services.honda.com/rjanisis/pubs/OM/AH/ATBA2020OM/enu/ATBA2020OM.PDF
+    listing_page: https://mygarage.honda.com/s/owners-manuals  (2020 Civic Sedan)
+    pages: 675
+    sha256: 250f6bea31679d01ea647ed167f7912e0689889213575fe092c122583fac4c8e
+    verified: true   # cover "Owner's Manual 2020 CIVIC Sedan"; uses Maintenance Minder (no fixed intervals)
+
+# Rejected: OM06142U (gas Camry manual created 2018-06; NOT the 2020 edition per toyota.com). Deleted.
