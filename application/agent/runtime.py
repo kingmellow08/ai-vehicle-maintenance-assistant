@@ -8,13 +8,23 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import time
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from application.agent import metrics
+from application.agent.citations import sources_footer
 from application.agent.factory import build_agent
-from application.agent.grounding import recall_overclaims, tool_result_texts, unsupported_numbers
+from application.agent.grounding import (
+    recall_overclaims,
+    stalled,
+    strip_thinking,
+    tool_result_texts,
+    unbacked_manual_claims,
+    unsupported_numbers,
+)
 from application.agent.vehicles import VehicleNotFound
 
 IDENTITY_OVERRIDE_NOTE = (
@@ -88,13 +98,28 @@ def _close_memory(agent) -> None:
             log.exception("memory close failed")
 
 
+def checks_enabled() -> bool:
+    """Deterministic answer checks (number grounding + recall framing). 'off' exists only for evaluation config B."""
+    return os.getenv("AGENT_DETERMINISTIC_CHECKS", "on").lower() != "off"
+
+
 def _run(agent, req: InvokeRequest, session_id: str | None, t0: float) -> dict:
     # user_prompt travels in invocation_state (not agent state, which is persisted to memory) for the identity hook
     result = agent(req.prompt, invocation_state={"user_prompt": req.prompt})
+    stalled_turn = False
+    if stalled(str(result)) and checks_enabled():  # promised a lookup but stopped: make it actually do it, once
+        log.warning("stalled answer: requesting continuation")
+        stalled_turn = True
+        result = agent(
+            "[automatic continuation] You said you would search or check again but stopped. Do it now: call the tool, "
+            "then give the user the complete answer. Do not mention this message.",
+            invocation_state={"user_prompt": req.prompt},
+        )
     # Deterministic grounding check: numbers with units must come from tool results or the user's message.
     flagged = unsupported_numbers(str(result), [req.prompt, *tool_result_texts(agent.messages)])
-    grounding = {"checked": True, "unsupported_numbers": flagged, "rewritten": False}
-    if flagged:
+    enforce = checks_enabled()
+    grounding = {"checked": True, "enforced": enforce, "unsupported_numbers": flagged, "rewritten": False, "continued": stalled_turn}
+    if flagged and enforce:
         log.warning("grounding: unsupported numbers %s, requesting one rewrite", flagged)
         result = agent(
             "[automatic grounding check] Your previous answer contained these values that do not appear in any tool "
@@ -108,7 +133,7 @@ def _run(agent, req: InvokeRequest, session_id: str | None, t0: float) -> dict:
     if any("get_vehicle_recalls" in name for name in _tool_calls(agent)):
         overclaims = recall_overclaims(str(result))
         grounding["recall_overclaims"] = overclaims
-        if overclaims:
+        if overclaims and enforce:
             log.warning("recall framing: overclaim detected, requesting one rewrite")
             result = agent(
                 "[automatic recall-framing check] Your answer presented NHTSA campaigns as confirmed for the user's "
@@ -118,8 +143,21 @@ def _run(agent, req: InvokeRequest, session_id: str | None, t0: float) -> dict:
                 invocation_state={"user_prompt": req.prompt},
             )
             grounding["recall_overclaims_after_rewrite"] = recall_overclaims(str(result))
+    # Citation check: manual claims/markers with no search_manual evidence this turn = fabricated source.
+    unbacked = unbacked_manual_claims(str(result), tool_result_texts(agent.messages))
+    grounding["unbacked_manual_claims"] = unbacked
+    if unbacked and enforce:
+        log.warning("citation check: manual cited without search, requesting one rewrite")
+        result = agent(
+            "[automatic citation check] Your answer cites the manual, but no tool returned a manual excerpt or citation. "
+            "Either call search_manual and base the cited statements only on what it returns, or remove the citations "
+            "and any manual claims. Keep the rest of your answer to the user's question. Do not mention this check.",
+            invocation_state={"user_prompt": req.prompt},
+        )
+        grounding["unbacked_after_rewrite"] = unbacked_manual_claims(str(result), tool_result_texts(agent.messages))
     usage = getattr(result.metrics, "accumulated_usage", {}) or {}  # agent-cumulative, includes any rewrites
-    answer = str(result).strip()
+    answer = strip_thinking(str(result))  # never show model reasoning tags to the user
+    answer += sources_footer(answer, agent.messages)  # deterministic: built from tool results only
     identity_overridden = bool(agent.state.get("identity_overridden"))
     if identity_overridden and IDENTITY_OVERRIDE_NOTE not in answer:
         answer = f"{IDENTITY_OVERRIDE_NOTE}\n\n{answer}"
@@ -141,7 +179,13 @@ def _run(agent, req: InvokeRequest, session_id: str | None, t0: float) -> dict:
 
 @app.entrypoint
 def invoke(payload: dict, context) -> dict:
-    return handle(payload, session_id=getattr(context, "session_id", None))
+    try:
+        out = handle(payload, session_id=getattr(context, "session_id", None))
+    except Exception:
+        metrics.emit({"status": "error"})
+        raise
+    metrics.emit(out)  # counts/timings only (EMF -> CloudWatch metrics); never prompt or answer text
+    return out
 
 
 if __name__ == "__main__":

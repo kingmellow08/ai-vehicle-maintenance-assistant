@@ -52,7 +52,7 @@ def main() -> int:
             print(f"  - {n}")
         pref = {n.split("___", 1)[1]: n for n in names}
         alice = {"user_id": "user-alice", "vehicle_id": "veh-alice-camry"}
-        print("\nread-tools:")
+        print("\nreadTools:")
         call(client, pref["get_vehicle_profile"], alice)
         call(client, pref["calculate_upcoming_maintenance"], alice | {"at_miles": 60000})
         print("\ncross-user probe (alice asking for bob's civic):")
@@ -61,7 +61,7 @@ def main() -> int:
         print("\nrecalls (NHTSA, may take ~15 s):")
         rec = call(client, pref["get_vehicle_recalls"], {"make": "Toyota", "model": "Camry", "model_year": 2020})
         assert "disclaimer" in rec or "error" in rec
-        print("\nwrite-proposals (proposal only):")
+        print("\nwriteProposals (proposal only):")
         prop = call(
             client,
             pref["create_maintenance_reminder"],

@@ -6,7 +6,7 @@ TF_BOOTSTRAP := infrastructure/bootstrap
 TF_DEV       := infrastructure/environments/dev
 
 .DEFAULT_GOAL := help
-.PHONY: ui lambda-build tool-schemas gateway-smoke hosted-scenarios memory-scenarios seed-dev agent-scenarios schedule-extract agent-local agent-image-local agent-push agent-invoke test lint rag-dry-run rag-ingest rag-compare kb-sync-dry-run kb-sync kb-compare verify verify-functional help tf-fmt tf-fmt-check tf-validate \
+.PHONY: eval ui lambda-build tool-schemas gateway-smoke hosted-scenarios memory-scenarios seed-dev agent-scenarios schedule-extract agent-local agent-image-local agent-push agent-invoke test lint rag-dry-run rag-ingest rag-compare kb-sync-dry-run kb-sync kb-compare verify verify-functional help tf-fmt tf-fmt-check tf-validate \
         bootstrap-init bootstrap-plan bootstrap-apply bootstrap-backend \
         dev-init dev-plan dev-apply dev-output dev-destroy-plan dev-destroy
 
@@ -136,3 +136,6 @@ memory-scenarios: ## [BILLABLE, < $$0.05] Phase 6 live memory test (short-term, 
 
 ui: ## Run the Streamlit app on http://127.0.0.1:8501 (local only; each chat turn is BILLABLE, cents)
 	scripts/run_ui.sh
+
+eval: ## [BILLABLE, < $$1] Phase 8 evaluation: 52 cases x configs A/B/C + LLM judge (in-process, real AWS)
+	.venv/bin/python scripts/run_eval.py

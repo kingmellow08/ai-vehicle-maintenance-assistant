@@ -11,7 +11,7 @@ An AI assistant for car owners. Ask it questions in plain English:
 
 It runs on **Amazon Web Services (AWS)**, mainly **Amazon Bedrock AgentCore**, and everything is built with **Terraform** (infrastructure as code).
 
-> **Status:** this is a hands-on learning project, built one phase at a time. Phases 0–6 are done and Phase 7 (the web interface) is built and being tested. See [progress](docs/progress.md).
+> **Status:** this is a hands-on learning project, built one phase at a time. Phases 0–8 are done, including a measured evaluation ([report](docs/evaluation-report.md)); Phase 9 (final write-up) is next. See [progress](docs/progress.md).
 
 ---
 
@@ -88,8 +88,8 @@ These are built into the code, not just requested of the AI:
 | **4. Your records** | Tools to read history, total costs, see what's due, and propose changes, plus the confirm-before-save flow | The assistant works with *your* data, safely | ✅ |
 | **5. Tools via Gateway** | Tools moved into Lambda functions behind AgentCore Gateway (MCP); NHTSA recalls added | Each tool has its own narrow permissions; any agent could reuse them | ✅ |
 | **6. Memory** | AgentCore Memory for conversation history and preferences, kept separate per user | It remembers "keep answers short", but never caches your mileage | ✅ |
-| **7. Web app** | A simple Streamlit page: pick a vehicle, chat, and Confirm/Cancel buttons (runs on your computer only) | A real interface instead of scripts | 🧪 built, live test pending |
-| **8. Measure it** | Tracing, dashboards and a 40+ question test suite with scoring | Proves how well it works, with numbers | ⏳ |
+| **7. Web app** | A simple Streamlit page: pick a vehicle, chat, and Confirm/Cancel buttons (runs on your computer only) | A real interface instead of scripts | ✅ |
+| **8. Measure it** | Tracing, a dashboard and alarms, and a 52-question test suite run against 3 setups | Proves how well it works, with numbers: [evaluation report](docs/evaluation-report.md) | ✅ |
 | **9. Wrap-up** | Final docs, cost report, cleanup guide, blog post | Others can learn from it | ⏳ |
 
 Each phase has a detailed write-up in [`docs/architecture/`](docs/architecture/) and concept notes with quiz questions in [`docs/learning-notes/`](docs/learning-notes/).
@@ -169,6 +169,7 @@ Pick a user and a vehicle in the sidebar and start chatting. If the assistant pr
 make agent-invoke VEHICLE=veh-alice-camry PROMPT="How much oil does my car take?"
 make hosted-scenarios      # runs 8 example conversations end to end
 make memory-scenarios      # checks that memory works and stays separate per user
+make eval                  # the full 52-question evaluation, 3 setups (under $1, about an hour)
 ```
 Want to try it without deploying the agent? `make agent-local VEHICLE=veh-alice-camry` runs it on your machine; it still uses AWS for the models and data.
 

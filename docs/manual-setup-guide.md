@@ -34,6 +34,7 @@ For every service it explains:
 | 12 | [AgentCore Memory](#12-agentcore-memory) | Remembers preferences across conversations | |
 | 13 | [AgentCore Runtime](#13-agentcore-runtime) | Hosts the AI agent itself | Last |
 | 14 | [Observability](#14-observability-transaction-search) | Lets you see each step the agent took | Any time |
+| 15 | [Monitoring](#15-monitoring-dashboard-alarms-alerts) | Dashboard, alarms and alert emails | After 10, 13 |
 
 ---
 
@@ -223,7 +224,7 @@ The exact policies are in `infrastructure/modules/iam/main.tf`. Copying them is 
 1. Name it `avma-dev-tools`, protocol **MCP**.
 2. Set **Inbound auth** to **AWS IAM**, so only callers with AWS credentials and permission get in ([ADR-0007](decisions/0007-gateway-inbound-auth-aws-iam.md)).
 3. Set the **service role** to the Gateway role from step 7.
-4. Add three **targets**, all of type Lambda: `read-tools`, `write-proposals` and `recalls`. Each target uses the gateway's IAM role as its outbound credential.
+4. Add three **targets**, all of type Lambda: `readTools`, `writeProposals` and `recalls`. Use letters only, no hyphens: some models (e.g. Nova Pro) fail on tool names containing `-`. Each target uses the gateway's IAM role as its outbound credential.
 5. Give each target its tool definitions. These are generated for you in `infrastructure/environments/dev/tool_schemas.json` by `make tool-schemas`.
 
 **Do not** add the action-executor as a target. Keeping it off the Gateway is what stops the AI from saving changes on its own.
@@ -280,7 +281,28 @@ The `{actorId}` part is what keeps each user's memories separate. The agent alwa
 - Send X-Ray traces to CloudWatch Logs. This creates a log resource policy that lets X-Ray write spans.
 
 **Check:** `aws xray get-trace-segment-destination`. It should say `CloudWatchLogs`.
+
+**Where to find the agent's traces:** the agent's own log group, `/aws/bedrock-agentcore/runtimes/<agent-id>-DEFAULT`, in the `spans` stream. They are *not* in `aws/spans`, which only receives the Lambda traces.
 **Built by:** `infrastructure/modules/agentcore-observability`.
+
+## 15. Monitoring (dashboard, alarms, alerts)
+**What:** a one-page dashboard, three alarms, and an SNS topic that emails you when an alarm fires.
+**Why:** so you hear about broken tools, slow answers, or someone probing for other users' data without having to watch logs.
+
+**Metrics source:** the agent prints one small JSON line per answer in CloudWatch's *Embedded Metric Format*, which CloudWatch turns into metrics automatically. It's namespace `AVMA`, dimension `Service = avma-dev-agent`, with 9 metrics such as `LatencyMs`, `InputTokens` and `GroundingRewrites`. Nothing to set up by hand.
+
+**Steps (Console):**
+1. **SNS → Topics → Create topic**: Standard, named `avma-dev-alerts`. Add an **email** subscription and click the confirmation link AWS sends you. Leave encryption off, or use your *own* KMS key: alarms can't publish to a topic encrypted with the default `aws/sns` key.
+2. **CloudWatch → Alarms → Create alarm**, three times:
+   - **Tool Lambda errors:** metric math `m0+m1+m2+m3` over `AWS/Lambda Errors` for the 4 functions, Sum, 5 min, ≥ 1.
+   - **Answer latency:** `AVMA LatencyMs` (Service = avma-dev-agent), statistic p90, 5 min, > 20,000 for 3 periods.
+   - **Identity overrides:** `AVMA IdentityOverrides`, Sum, 5 min, ≥ 3.
+
+   For each, set **treat missing data** to *not breaching* and the action to the topic.
+3. **CloudWatch → Dashboards → Create**: `avma-dev-assistant`, with line graphs of the metrics above plus Lambda errors and duration.
+
+**Check:** `aws cloudwatch describe-alarms --alarm-name-prefix avma-dev --query "MetricAlarms[].[AlarmName,StateValue]"`
+**Built by:** `infrastructure/modules/monitoring`.
 
 ---
 
@@ -288,7 +310,7 @@ The `{actorId}` part is what keeps each user's memories separate. The agent alwa
 
 | Costs money while it exists | Costs money only when used |
 |---|---|
-| ECR image storage (cents), S3 storage (cents), DynamoDB point-in-time recovery (cents) | Bedrock model calls, embeddings, AgentCore Runtime, Gateway and Memory requests, Lambda, NHTSA calls (free API) |
+| ECR image storage (cents), S3 storage (cents), DynamoDB point-in-time recovery (cents), 3 alarms watching 6 metrics (~$0.60/month at $0.10 per alarm metric), 9 custom metrics (~$2.70/month at $0.30 each; prices from the AWS Price List API, 2026-11-28) | Bedrock model calls, embeddings, AgentCore Runtime, Gateway and Memory requests, Lambda, NHTSA calls (free API) |
 
 Nothing in this project runs a server around the clock. Most cost comes from **model calls while you test**.
 

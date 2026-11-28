@@ -4,8 +4,8 @@ An **MCP** gateway on AgentCore Gateway with **AWS_IAM** inbound authorization, 
 
 | Target | Lambda | Tools |
 |---|---|---|
-| `read-tools` | vehicle-read-tools | get_vehicle_profile, get_maintenance_history, get_last_service, calculate_maintenance_expenses, calculate_upcoming_maintenance |
-| `write-proposals` | vehicle-write-proposals | register_vehicle, update_vehicle_mileage, add_maintenance_record, create_maintenance_reminder (proposals only) |
+| `readTools` | vehicle-read-tools | get_vehicle_profile, get_maintenance_history, get_last_service, calculate_maintenance_expenses, calculate_upcoming_maintenance |
+| `writeProposals` | vehicle-write-proposals | register_vehicle, update_vehicle_mileage, add_maintenance_record, create_maintenance_reminder (proposals only) |
 | `recalls` | recall-tool | get_vehicle_recalls (NHTSA) |
 
 The **action executor is deliberately not a target**: the model can't reach it (ADR-0005).

@@ -230,6 +230,7 @@ module "agent_runtime" {
     GATEWAY_URL       = module.gateway.gateway_url
     VEHICLES_TABLE    = module.dynamodb.table_names["vehicles"]
     MEMORY_ID         = module.memory.memory_id
+    METRICS_NAMESPACE = var.metrics_namespace
     OTEL_SERVICE_NAME = "${local.name_prefix}-agent"
   }
 
@@ -295,15 +296,15 @@ module "gateway" {
   role_arn = module.iam.gateway_role_arn
 
   targets = {
-    "read-tools" = {
+    "readTools" = {
       description = "Read-only vehicle, history, expense and schedule tools"
       lambda_arn  = module.tool_lambdas.function_arns["read_tools"]
-      tools       = local.tool_schemas["read-tools"]
+      tools       = local.tool_schemas["readTools"]
     }
-    "write-proposals" = {
+    "writeProposals" = {
       description = "Write proposals (pending actions); execution needs user confirmation in the app"
       lambda_arn  = module.tool_lambdas.function_arns["write_proposals"]
-      tools       = local.tool_schemas["write-proposals"]
+      tools       = local.tool_schemas["writeProposals"]
     }
     "recalls" = {
       description = "NHTSA recall campaigns by make/model/year"
@@ -332,4 +333,16 @@ module "memory" {
       namespace_template = "/users/{actorId}/summaries/{sessionId}"
     }
   }
+}
+
+# Phase 8: dashboard + alarms on the agent's EMF metrics and the tool Lambdas.
+module "monitoring" {
+  source = "../../modules/monitoring"
+
+  name_prefix           = local.name_prefix
+  region                = var.aws_region
+  metrics_namespace     = var.metrics_namespace
+  service_name          = "${local.name_prefix}-agent" # = OTEL_SERVICE_NAME of the runtime
+  lambda_function_names = local.lambda_functions
+  alert_emails          = var.budget_alert_emails
 }

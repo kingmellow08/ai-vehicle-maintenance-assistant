@@ -29,7 +29,7 @@ class Param:
 @dataclass(frozen=True)
 class ToolDef:
     name: str
-    target: str  # read-tools | write-proposals | recalls
+    target: str  # readTools | writeProposals | recalls
     description: str
     params: tuple[Param, ...] = field(default_factory=tuple)
 
@@ -41,13 +41,13 @@ ST = Param("service_type", "string", f"One of: {SERVICE_TYPES}.", True)
 TOOLS: tuple[ToolDef, ...] = (
     ToolDef(
         "get_vehicle_profile",
-        "read-tools",
+        "readTools",
         "Get the selected vehicle's profile from the database: make, model, year, engine, current mileage.",
         (USER, VEHICLE),
     ),
     ToolDef(
         "get_maintenance_history",
-        "read-tools",
+        "readTools",
         "List recorded maintenance for the selected vehicle, newest first.",
         (
             USER,
@@ -57,10 +57,10 @@ TOOLS: tuple[ToolDef, ...] = (
             Param("limit", "integer", "Max records, 1-50."),
         ),
     ),
-    ToolDef("get_last_service", "read-tools", "Most recent recorded service of one type for the selected vehicle.", (USER, VEHICLE, ST)),
+    ToolDef("get_last_service", "readTools", "Most recent recorded service of one type for the selected vehicle.", (USER, VEHICLE, ST)),
     ToolDef(
         "calculate_maintenance_expenses",
-        "read-tools",
+        "readTools",
         "Exact maintenance spending between two ISO dates (inclusive), computed in code. Never estimate spending yourself.",
         (
             USER,
@@ -72,7 +72,7 @@ TOOLS: tuple[ToolDef, ...] = (
     ),
     ToolDef(
         "calculate_upcoming_maintenance",
-        "read-tools",
+        "readTools",
         "Manufacturer-scheduled services with manual page citations. Use for 'what is due at X miles' (set at_miles) "
         "and 'what should I do next'. Never derive intervals from search results or memory.",
         (
@@ -95,7 +95,7 @@ TOOLS: tuple[ToolDef, ...] = (
     ),
     ToolDef(
         "register_vehicle",
-        "write-proposals",
+        "writeProposals",
         "PROPOSE registering a new vehicle. Saves nothing: the user must confirm in the app.",
         (
             USER,
@@ -109,13 +109,13 @@ TOOLS: tuple[ToolDef, ...] = (
     ),
     ToolDef(
         "update_vehicle_mileage",
-        "write-proposals",
+        "writeProposals",
         "PROPOSE updating the selected vehicle's odometer reading (cannot decrease). Saves nothing until confirmed.",
         (USER, VEHICLE, Param("new_mileage", "integer", "New odometer reading.", True)),
     ),
     ToolDef(
         "add_maintenance_record",
-        "write-proposals",
+        "writeProposals",
         "PROPOSE recording a completed maintenance service. Saves nothing: the user must confirm in the app.",
         (
             USER,
@@ -131,7 +131,7 @@ TOOLS: tuple[ToolDef, ...] = (
     ),
     ToolDef(
         "create_maintenance_reminder",
-        "write-proposals",
+        "writeProposals",
         "PROPOSE a reminder for the selected vehicle by date and/or mileage. Saves nothing until confirmed.",
         (
             USER,
@@ -144,7 +144,7 @@ TOOLS: tuple[ToolDef, ...] = (
     ),
 )
 
-TARGETS = ("read-tools", "write-proposals", "recalls")
+TARGETS = ("readTools", "writeProposals", "recalls")
 BY_NAME = {t.name: t for t in TOOLS}
 
 

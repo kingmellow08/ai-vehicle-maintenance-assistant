@@ -11,8 +11,8 @@ _Last updated: 2026-11-25_
 | 4 DynamoDB integration | ✅ Complete (2026-11-27, local agent): schedule JSON, services, 9 tools, propose→confirm→execute, grounding check |
 | 5 Gateway + MCP + NHTSA | ✅ Deployed (2026-11-27): Runtime → Gateway (MCP, AWS_IAM) → 3 Lambdas + executor; fixes redeployed + verified (8/8) |
 | 6 AgentCore Memory | ✅ Deployed (2026-11-27): preferences + summaries per user; isolation verified; identity-note fix redeployed + verified |
-| 7 Streamlit UI | 🧪 Built (2026-11-27): local-only app, Confirm/Cancel, sanitised output; 15 tests; live click-through pending |
-| 8 Observability + evaluation | ⏸ |
+| 7 Streamlit UI | ✅ Built (2026-11-27): local-only app, Confirm/Cancel, sanitised output; 15 tests |
+| 8 Observability + evaluation | ✅ Deployed + evaluated (2026-11-28): dashboard, 3 alarms, EMF metrics; 52-case eval × 3 configs, A 48–49/52; 1 image redeploy pending |
 | 9 Docs, blog, portfolio | ⏸ |
 
 ## Decisions recorded (2026-11-25)
@@ -69,6 +69,8 @@ Generation demos (Nova 2 Lite fallback): 2/4 correct and cited; 30k-mile schedul
 
 **Phase 7 (2026-11-27):** Streamlit app (`make ui`, 127.0.0.1 only). `backend.py` holds identity (dev sign-in allow-list), Runtime invoke, and the Confirm → executor call; `app.py` is UI only. Model output rendered with images/HTML stripped (ADR-0018). Tests: backend fakes + Streamlit AppTest (no Confirm click → no executor call; Cancel → no call; user switch → new session). Verified: health ok, bound to 127.0.0.1 (LAN refused), real vehicle lookup per user. Live chat through the browser pending (billable, cents). Details: `docs/architecture/phase-7-streamlit.md`.
 
+**Phase 8 (2026-11-28):** monitoring module (dashboard `avma-dev-assistant`, alarms for tool Lambda errors / p90 latency / identity-override spikes, SNS email), EMF metrics from the runtime, traces verified in the runtime log group. Evaluation: 52 cases, configs A (Nova 2 Lite + checks), B (checks off), C (Nova Pro), Mistral judge; 3 full runs + a targeted verify. Findings fixed: Nova Pro vs hyphenated tool names (Gateway targets renamed), unresolvable citations (deterministic Sources footer), invented safety steps, a recall-check false positive, a regression caused by a new citation check, Nova Pro `<thinking>` leaks. Open: safety answers don't always search the manual. Details: `docs/architecture/phase-8-observability-evaluation.md`, `docs/evaluation-report.md`.
+
 ## Pending (needs you)
 0. **Claude invocation still denied** after the Anthropic agreements for Haiku 5.5 and Opus 5.5 were accepted (11:06, with your approval) and report AVAILABLE. See `docs/troubleshooting/bedrock-claude-access-denied.md` (wait / Marketplace / Support case). Nova 2 Lite works as a fallback. Decide ADR-0012 (hybrid index) now that the near-duplicate schedule-page problem is measured.
 1. ~~Apply bootstrap and dev~~ done.
@@ -79,7 +81,7 @@ Generation demos (Nova 2 Lite fallback): 2/4 correct and cited; 30k-mile schedul
 5. Optional: `sudo dnf install tflint` for linting; move off Administrator access keys (SSO or role with MFA).
 
 ## Blockers
-Try the app: `make ui`, then the 4 steps in `docs/architecture/phase-7-streamlit.md` §5. Then Phase 8 (observability + evaluation).
+Confirm the AWS alert-subscription email; approve the Phase 8 follow-up image redeploy. Then Phase 9 (final docs, cost report, cleanup guide, blog post).
 
 ## Pinned versions (verified 2026-11-25)
 Terraform 1.16.5 · hashicorp/aws 6.74.0 · strands-agents 1.67.0 · strands-agents-tools 0.9.0 · bedrock-agentcore 1.28.0 · boto3 1.44.12 · streamlit 1.67.0 · mcp 2.3.0 · pytest 9.2.0

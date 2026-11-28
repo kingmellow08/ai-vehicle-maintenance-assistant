@@ -52,7 +52,7 @@ def _dispatch(event: dict, context, target: str) -> dict:
         return {"error": "unknown_tool", "message": f"'{name}' is not served by {target}"}
     a = _args(name, event)
     log.info(json.dumps({"tool": name, "target": target, "arg_keys": sorted(a)}))  # never log values (PII)
-    if target == "read-tools":
+    if target == "readTools":
         if name == "get_vehicle_profile":
             return fn.get_vehicle_profile(_r(), a["user_id"], a["vehicle_id"])
         if name == "get_maintenance_history":
@@ -63,7 +63,7 @@ def _dispatch(event: dict, context, target: str) -> dict:
             return fn.calculate_maintenance_expenses(_r(), **a)
         if name == "calculate_upcoming_maintenance":
             return fn.calculate_upcoming_maintenance(_r(), **a)
-    if target == "write-proposals":
+    if target == "writeProposals":
         return fn.propose(_r(), name, a.get("user_id"), a.get("vehicle_id"), a)
     if target == "recalls":
         return fn.get_vehicle_recalls(a["make"], a["model"], a["model_year"])
@@ -71,11 +71,11 @@ def _dispatch(event: dict, context, target: str) -> dict:
 
 
 def read_tools(event, context):
-    return _dispatch(event, context, "read-tools")
+    return _dispatch(event, context, "readTools")
 
 
 def write_proposals(event, context):
-    return _dispatch(event, context, "write-proposals")
+    return _dispatch(event, context, "writeProposals")
 
 
 def recalls(event, context):

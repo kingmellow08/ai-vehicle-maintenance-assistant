@@ -30,31 +30,31 @@ def test_schema_file_is_in_sync_with_catalog():
 
 
 def test_every_tool_has_a_target_and_description():
-    assert len(TOOLS) == 10 and all(t.target in {"read-tools", "write-proposals", "recalls"} and len(t.description) > 30 for t in TOOLS)
-    assert gateway_tool_name("read-tools___get_last_service") == "get_last_service"
+    assert len(TOOLS) == 10 and all(t.target in {"readTools", "writeProposals", "recalls"} and len(t.description) > 30 for t in TOOLS)
+    assert gateway_tool_name("readTools___get_last_service") == "get_last_service"
 
 
 def test_read_lambda_reads_own_vehicle(lambdas, alice_camry):
-    out = lambdas.read_tools({"user_id": "user-alice", "vehicle_id": "veh-alice-camry"}, ctx("get_vehicle_profile", "read-tools"))
+    out = lambdas.read_tools({"user_id": "user-alice", "vehicle_id": "veh-alice-camry"}, ctx("get_vehicle_profile", "readTools"))
     assert out["model"] == "camry" and out["current_mileage"] == 29_500 and "user_id" not in out
 
 
 def test_read_lambda_cross_user_looks_missing(lambdas, alice_camry, bob_civic):
-    out = lambdas.read_tools({"user_id": "user-alice", "vehicle_id": "veh-bob-civic"}, ctx("get_maintenance_history", "read-tools"))
+    out = lambdas.read_tools({"user_id": "user-alice", "vehicle_id": "veh-bob-civic"}, ctx("get_maintenance_history", "readTools"))
     assert out["error"] == "vehicle_not_found"
 
 
 def test_lambda_rejects_tool_of_another_target(lambdas, alice_camry):
     # a write tool routed to the read Lambda must not run (defence in depth on top of IAM)
     out = lambdas.read_tools(
-        {"user_id": "user-alice", "vehicle_id": "veh-alice-camry", "new_mileage": 1}, ctx("update_vehicle_mileage", "read-tools")
+        {"user_id": "user-alice", "vehicle_id": "veh-alice-camry", "new_mileage": 1}, ctx("update_vehicle_mileage", "readTools")
     )
     assert out["error"] == "unknown_tool"
 
 
 def test_unknown_event_keys_are_dropped(lambdas, alice_camry):
     out = lambdas.read_tools(
-        {"user_id": "user-alice", "vehicle_id": "veh-alice-camry", "TableName": "other"}, ctx("get_vehicle_profile", "read-tools")
+        {"user_id": "user-alice", "vehicle_id": "veh-alice-camry", "TableName": "other"}, ctx("get_vehicle_profile", "readTools")
     )
     assert out["model"] == "camry"
 
@@ -69,7 +69,7 @@ def test_write_lambda_only_proposes_and_executor_executes(lambdas, repos, alice_
             "mileage": 30_050,
             "cost": "75.00",
         },
-        ctx("add_maintenance_record", "write-proposals"),
+        ctx("add_maintenance_record", "writeProposals"),
     )
     assert p["status"] == "PENDING_CONFIRMATION" and repos.history("user-alice", "veh-alice-camry") == []
     assert lambdas.action_executor({"user_id": "user-bob", "action_id": p["action_id"]}, None)["status"] == "REJECTED"
@@ -150,3 +150,15 @@ def test_nhtsa_caches_success_only():
 def test_nhtsa_input_validation(make, model, year):
     with pytest.raises(ValueError):
         nhtsa.fetch_recalls(make, model, year, opener=lambda *a, **k: pytest.fail("no HTTP for invalid input"))
+
+
+def test_gateway_tool_names_work_for_every_model():
+    """Phase 8 finding: Nova Pro fails ("invalid sequence as part of ToolUse") on tool names containing '-'.
+    Gateway exposes '<target>___<tool>', so targets and tools must be letters/digits/underscores only."""
+    import re
+
+    from application.tools.catalog import TARGETS
+
+    for t in TOOLS:
+        assert re.fullmatch(r"[A-Za-z0-9_]{1,64}", f"{t.target}___{t.name}"), t
+    assert all(re.fullmatch(r"[A-Za-z0-9]+", target) for target in TARGETS)  # Gateway target pattern minus '-'

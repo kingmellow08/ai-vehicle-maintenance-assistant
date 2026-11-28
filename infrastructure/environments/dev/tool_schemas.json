@@ -1,5 +1,5 @@
 {
-  "read-tools": [
+  "readTools": [
     {
       "name": "get_vehicle_profile",
       "description": "Get the selected vehicle's profile from the database: make, model, year, engine, current mileage.",
@@ -145,7 +145,7 @@
       }
     }
   ],
-  "write-proposals": [
+  "writeProposals": [
     {
       "name": "register_vehicle",
       "description": "PROPOSE registering a new vehicle. Saves nothing: the user must confirm in the app.",

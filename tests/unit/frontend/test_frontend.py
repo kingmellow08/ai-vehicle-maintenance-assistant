@@ -135,7 +135,7 @@ class FakeBackend:
 PROPOSAL = {
     "status": "success",
     "answer": "I can log that oil change. ![t](https://evil.example/?q=1)",
-    "tool_calls": ["write-proposals___propose_maintenance_record"],
+    "tool_calls": ["writeProposals___propose_maintenance_record"],
     "grounding": {"checked": True, "rewritten": False},
     "pending_actions": [
         {"action_id": "act-1", "summary": "Log OIL_CHANGE on 2026-11-27 at 30,200 mi for $75.00", "expires_in_seconds": 900}

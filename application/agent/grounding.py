@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import re
 
-UNIT = r"(?:mi\b|miles?|mile\b|km\b|kilometers?|months?|years?|yrs?|qt\.?|quarts?|psi|%|percent)"
+# Time units added in Phase 8 ("let the engine cool for 30-45 minutes" was invented; no excerpt said it).
+UNIT = r"(?:mi\b|miles?|mile\b|km\b|kilometers?|months?|years?|yrs?|qt\.?|quarts?|psi|%|percent|minutes?|mins?\b|hours?|hrs?\b|seconds?)"
 NUM = r"\d[\d,]*(?:\.\d+)?"
 # "7,500–10,000 mi", "every 2 years", "4.8 qt", "35 psi", "20-30%"; money: "$75", "$1,234.50", "75.00 USD"
 NUM_UNIT = re.compile(rf"({NUM})(?:\s*(?:–|-|to)\s*({NUM}))?\s*{UNIT}", re.I)
@@ -26,8 +27,13 @@ def _norm(n: str) -> str:
     return n
 
 
+# Sources sometimes spell small numbers out ("less than five miles"); the answer may write "5 miles" (Phase 8).
+WORD_NUMBERS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+WORD_RE = re.compile(r"\b(" + "|".join(WORD_NUMBERS) + r")\b", re.I)
+
+
 def _numbers(text: str) -> set[str]:
-    return {_norm(m) for m in re.findall(NUM, text)}
+    return {_norm(m) for m in re.findall(NUM, text)} | {WORD_NUMBERS[w.lower()] for w in WORD_RE.findall(text)}
 
 
 def numeric_claims(answer: str) -> list[str]:
@@ -68,5 +74,54 @@ RECALL_OVERCLAIM = re.compile(
 )
 
 
+# "To determine IF your Camry is affected…, check your VIN" is the correct framing, not an overclaim (Phase 8:
+# the unconditional pattern flagged it in every config and forced useless rewrites).
+CONDITIONAL_BEFORE = re.compile(r"\b(?:if|whether)\b[^.]{0,40}$", re.I)
+
+
 def recall_overclaims(answer: str) -> list[str]:
-    return [m.group(0) for m in RECALL_OVERCLAIM.finditer(answer)]
+    out = []
+    for m in RECALL_OVERCLAIM.finditer(answer):
+        if CONDITIONAL_BEFORE.search(answer[max(0, m.start() - 60) : m.start()]):
+            continue
+        out.append(m.group(0))
+    return out
+
+
+# Citing the manual without having searched it = a fabricated source (Phase 8: "Your manual states… [1]" with no
+# search_manual call). Markers like [1] or "the manual says" require search_manual excerpts in this turn's tools.
+MANUAL_CLAIM = re.compile(
+    r"\[\d{1,2}\]|\b(?:your|the)\s+(?:owner'?s\s+)?manual\s+(?:says|states|recommends|specifies|notes|advises|lists)\b", re.I
+)
+
+
+def has_manual_evidence(texts: list[str]) -> bool:
+    """Any documented source this turn: manual excerpts OR a tool result carrying a citation (e.g. the schedule).
+    Run 3 lesson: counting only excerpts flagged legitimate schedule citations, and the forced rewrite made the
+    model blend search results into the schedule (wrong items, wrong page)."""
+    return any('"excerpts"' in t or '"citation"' in t for t in texts)
+
+
+def unbacked_manual_claims(answer: str, texts: list[str]) -> list[str]:
+    if has_manual_evidence(texts):
+        return []
+    return [m.group(0) for m in MANUAL_CLAIM.finditer(answer)]
+
+
+# A "stalled" answer announces a tool call instead of making it ("Let me search again…"), observed with Nova 2 Lite.
+STALLED = re.compile(r"\b(?:let me|i'll|i will|i am going to|i'm going to)\s+(?:try|search|look|check|run|query)\b", re.I)
+
+
+def stalled(answer: str) -> bool:
+    """True if the answer's last paragraph promises another lookup (the user got no answer)."""
+    body = (answer or "").split("**Sources**")[0].strip()
+    last = body.split("\n\n")[-1] if body else ""
+    return bool(STALLED.search(last)) or bool(STALLED.search(body[-300:]))
+
+
+# Nova Pro sometimes returns its chain of thought as <thinking>…</thinking> in the answer text (run 3: 12/52 answers).
+THINKING = re.compile(r"<thinking>.*?(?:</thinking>|$)", re.I | re.S)
+
+
+def strip_thinking(text: str) -> str:
+    return THINKING.sub("", text or "").strip()

@@ -97,3 +97,13 @@ output "memory_namespace_templates" {
   description = "Long-term memory namespace templates."
   value       = module.memory.namespace_templates
 }
+
+output "dashboard_name" {
+  description = "CloudWatch dashboard for the assistant."
+  value       = module.monitoring.dashboard_name
+}
+
+output "alarm_names" {
+  description = "Phase 8 alarms."
+  value       = module.monitoring.alarm_names
+}
