@@ -11,7 +11,7 @@ _Last updated: 2026-11-25_
 | 4 DynamoDB integration | ✅ Complete (2026-11-27, local agent): schedule JSON, services, 9 tools, propose→confirm→execute, grounding check |
 | 5 Gateway + MCP + NHTSA | ✅ Deployed (2026-11-27): Runtime → Gateway (MCP, AWS_IAM) → 3 Lambdas + executor; fixes redeployed + verified (8/8) |
 | 6 AgentCore Memory | ✅ Deployed (2026-11-27): preferences + summaries per user; isolation verified; identity-note fix redeployed + verified |
-| 7 Streamlit | ⏸ |
+| 7 Streamlit UI | 🧪 Built (2026-11-27): local-only app, Confirm/Cancel, sanitised output; 15 tests; live click-through pending |
 | 8 Observability + evaluation | ⏸ |
 | 9 Docs, blog, portfolio | ⏸ |
 
@@ -67,6 +67,8 @@ Generation demos (Nova 2 Lite fallback): 2/4 correct and cited; 30k-mile schedul
 
 **Phase 6 (2026-11-27):** AgentCore Memory with USER_PREFERENCE + SUMMARIZATION strategies in actor-scoped namespaces (no SEMANTIC, ADR-0017); actorId = trusted user_id; restored tool results filtered; identity re-asserted after restore. Hosted test: short-term continuity ✅, mileage still from tools ✅, preferences extracted and recalled in a new session ✅, Bob isolated ✅. Fix for the identity note on model-invented placeholder IDs redeployed and verified. Details: `docs/architecture/phase-6-memory.md`.
 
+**Phase 7 (2026-11-27):** Streamlit app (`make ui`, 127.0.0.1 only). `backend.py` holds identity (dev sign-in allow-list), Runtime invoke, and the Confirm → executor call; `app.py` is UI only. Model output rendered with images/HTML stripped (ADR-0018). Tests: backend fakes + Streamlit AppTest (no Confirm click → no executor call; Cancel → no call; user switch → new session). Verified: health ok, bound to 127.0.0.1 (LAN refused), real vehicle lookup per user. Live chat through the browser pending (billable, cents). Details: `docs/architecture/phase-7-streamlit.md`.
+
 ## Pending (needs you)
 0. **Claude invocation still denied** after the Anthropic agreements for Haiku 5.5 and Opus 5.5 were accepted (11:06, with your approval) and report AVAILABLE. See `docs/troubleshooting/bedrock-claude-access-denied.md` (wait / Marketplace / Support case). Nova 2 Lite works as a fallback. Decide ADR-0012 (hybrid index) now that the near-duplicate schedule-page problem is measured.
 1. ~~Apply bootstrap and dev~~ done.
@@ -77,7 +79,7 @@ Generation demos (Nova 2 Lite fallback): 2/4 correct and cited; 30k-mile schedul
 5. Optional: `sudo dnf install tflint` for linting; move off Administrator access keys (SSO or role with MFA).
 
 ## Blockers
-None. Phase 7 (Streamlit UI, local only) is ready to start.
+Try the app: `make ui`, then the 4 steps in `docs/architecture/phase-7-streamlit.md` §5. Then Phase 8 (observability + evaluation).
 
 ## Pinned versions (verified 2026-11-25)
 Terraform 1.16.5 · hashicorp/aws 6.74.0 · strands-agents 1.67.0 · strands-agents-tools 0.9.0 · bedrock-agentcore 1.28.0 · boto3 1.44.12 · streamlit 1.67.0 · mcp 2.3.0 · pytest 9.2.0

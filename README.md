@@ -11,7 +11,7 @@ An AI assistant for car owners. Ask it questions in plain English:
 
 It runs on **Amazon Web Services (AWS)**, mainly **Amazon Bedrock AgentCore**, and everything is built with **Terraform** (infrastructure as code).
 
-> **Status:** this is a hands-on learning project, built one phase at a time. Phases 0–6 are done; Phase 7 (the web interface) is next. See [progress](docs/progress.md).
+> **Status:** this is a hands-on learning project, built one phase at a time. Phases 0–6 are done and Phase 7 (the web interface) is built and being tested. See [progress](docs/progress.md).
 
 ---
 
@@ -88,7 +88,7 @@ These are built into the code, not just requested of the AI:
 | **4. Your records** | Tools to read history, total costs, see what's due, and propose changes, plus the confirm-before-save flow | The assistant works with *your* data, safely | ✅ |
 | **5. Tools via Gateway** | Tools moved into Lambda functions behind AgentCore Gateway (MCP); NHTSA recalls added | Each tool has its own narrow permissions; any agent could reuse them | ✅ |
 | **6. Memory** | AgentCore Memory for conversation history and preferences, kept separate per user | It remembers "keep answers short", but never caches your mileage | ✅ |
-| **7. Web app** | A simple Streamlit page: pick a vehicle, chat, and Confirm/Cancel buttons (runs on your computer only) | A real interface instead of scripts | ⏳ next |
+| **7. Web app** | A simple Streamlit page: pick a vehicle, chat, and Confirm/Cancel buttons (runs on your computer only) | A real interface instead of scripts | 🧪 built, live test pending |
 | **8. Measure it** | Tracing, dashboards and a 40+ question test suite with scoring | Proves how well it works, with numbers | ⏳ |
 | **9. Wrap-up** | Final docs, cost report, cleanup guide, blog post | Others can learn from it | ⏳ |
 
@@ -158,6 +158,13 @@ make dev-plan && make dev-apply
 ```
 
 ### Step 8: Talk to it
+**In your browser (easiest):**
+```bash
+make ui                    # then open http://127.0.0.1:8501
+```
+Pick a user and a vehicle in the sidebar and start chatting. If the assistant proposes a change, nothing is saved until you press **Confirm**. The app only runs on your own computer.
+
+**From the command line:**
 ```bash
 make agent-invoke VEHICLE=veh-alice-camry PROMPT="How much oil does my car take?"
 make hosted-scenarios      # runs 8 example conversations end to end
@@ -191,6 +198,7 @@ application/      The Python code
   tools/            tool definitions and the Lambda handlers
   services/         plain code: database access, cost math, schedules, NHTSA client
   rag/              manual processing and search
+  frontend/         the Streamlit web app (app.py = screen, backend.py = sign-in + AWS calls)
 infrastructure/   Terraform
   modules/          one folder per AWS service (s3, dynamodb, lambda, agentcore-*, ...)
   environments/dev/ wires the modules together for the dev environment
