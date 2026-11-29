@@ -12,7 +12,7 @@ _Last updated: 2026-11-25_
 | 5 Gateway + MCP + NHTSA | ✅ Deployed (2026-11-27): Runtime → Gateway (MCP, AWS_IAM) → 3 Lambdas + executor; fixes redeployed + verified (8/8) |
 | 6 AgentCore Memory | ✅ Deployed (2026-11-27): preferences + summaries per user; isolation verified; identity-note fix redeployed + verified |
 | 7 Streamlit UI | ✅ Built (2026-11-27): local-only app, Confirm/Cancel, sanitised output; 15 tests |
-| 8 Observability + evaluation | ✅ Deployed + evaluated (2026-11-28): dashboard, 3 alarms, EMF metrics; 52-case eval × 3 configs, A 48–49/52; 1 image redeploy pending |
+| 8 Observability + evaluation | ✅ Deployed + evaluated (2026-11-28): dashboard, 3 alarms, EMF metrics; 52-case eval × 3 configs, A 48–49/52; follow-up fixes redeployed and verified |
 | 9 Docs, blog, portfolio | ⏸ |
 
 ## Decisions recorded (2026-11-25)
@@ -81,7 +81,7 @@ Generation demos (Nova 2 Lite fallback): 2/4 correct and cited; 30k-mile schedul
 5. Optional: `sudo dnf install tflint` for linting; move off Administrator access keys (SSO or role with MFA).
 
 ## Blockers
-Confirm the AWS alert-subscription email; approve the Phase 8 follow-up image redeploy. Then Phase 9 (final docs, cost report, cleanup guide, blog post).
+Confirm the AWS alert-subscription email. Then Phase 9 (final docs, cost report, cleanup guide, blog post).
 
 ## Pinned versions (verified 2026-11-25)
 Terraform 1.16.5 · hashicorp/aws 6.74.0 · strands-agents 1.67.0 · strands-agents-tools 0.9.0 · bedrock-agentcore 1.28.0 · boto3 1.44.12 · streamlit 1.67.0 · mcp 2.3.0 · pytest 9.2.0

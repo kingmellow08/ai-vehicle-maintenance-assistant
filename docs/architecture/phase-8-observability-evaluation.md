@@ -1,6 +1,6 @@
 # Phase 8: Observability and evaluation
 
-Status: **Deployed and evaluated (2026-11-28).** Monitoring is live. The evaluation ran 3 full times plus a targeted verification. The post-run-3 runtime fixes are verified in-process; **their image redeploy is pending approval** (§6).
+Status: **Deployed and evaluated (2026-11-28).** Monitoring is live. The evaluation ran 3 full times plus a targeted verification. The post-run-3 runtime fixes were redeployed on 2026-11-28 (image `417c2bf1e386`, 0 add / 2 change) and verified on the hosted agent (§6).
 
 - Results: [`../evaluation-report.md`](../evaluation-report.md)
 - Concepts and knowledge checks: [`../learning-notes/phase-8-concepts.md`](../learning-notes/phase-8-concepts.md)
@@ -71,7 +71,7 @@ flowchart LR
 | Runner `--only` + `--category` selected nothing | Filters combined with AND | Union |
 
 ## 6. Pending
-- **Redeploy the agent image** with the post-run-3 fixes:
+- ✅ **Redeployed** (image `417c2bf1e386`; runtime + dashboard updated in place). The hosted check "What does the schedule say for 45,000 miles?" listed all 6 items including the brake inspection, with the source `Warranty & Maintenance Guide, p.44`; the model's own "14,800" was caught by the number check and rewritten out. The redeploy included:
   - schedule citations counted as evidence;
   - thinking-tag strip;
   - neutral citation-rewrite wording;
@@ -79,6 +79,5 @@ flowchart LR
   - time units;
   - `CitationRewrites` metric.
 
-  That's one image push and one in-place runtime update.
 - **Open:** Nova 2 Lite doesn't always search the manual for safety questions (report finding 9).
 - **Next evaluation steps:** repeated runs per case (variance), retrieval-injection cases, cases from real transcripts, and a CI gate on the automated pass rate.
