@@ -24,6 +24,7 @@ It runs on **Amazon Web Services (AWS)**, mainly **Amazon Bedrock AgentCore**, a
 6. [Cost and cleanup](#6-cost-and-cleanup)
 7. [Project layout](#7-project-layout)
 8. [Learn more](#8-learn-more)
+9. [Next steps](#9-next-steps)
 
 ---
 
@@ -181,7 +182,8 @@ Want to try it without deploying the agent? `make agent-local VEHICLE=veh-alice-
 ## 6. Cost and cleanup
 
 - A **$25/month budget alert** is created in Phase 1, so you get an email early.
-- Nothing runs a server 24/7. Most cost comes from **AI model calls while you test**: usually cents per test run. Storage is cents per month.
+- Nothing runs a server 24/7. Most cost comes from **AI model calls while you test**, about $0.004 per question on Nova 2 Lite ([evaluation report](docs/evaluation-report.md)). Storage is cents per month.
+- **Monitoring costs about $3.30/month while it exists** (9 custom metrics + 3 alarms, at AWS list prices). It's the main fixed cost, so destroy the stack when you're not using it.
 - Every `make` target that costs money says **[BILLABLE]** in `make help`.
 
 **Delete everything when you're done:**
@@ -219,5 +221,40 @@ docs/             architecture, decisions, learning notes, troubleshooting
 | Go deep on one phase | [Architecture write-ups](docs/architecture/) |
 | Learn the AI concepts and test yourself | [Learning notes](docs/learning-notes/) |
 | Work on the code with an AI assistant | [`CLAUDE.md`](CLAUDE.md), the project rules |
+
+## 9. Next steps
+
+### A. Learn what was built (recommended order)
+Take one phase at a time. For each: read the write-up, then the concept notes, answer the **knowledge-check questions** at the end without looking, then open the code it points to.
+
+| # | Topic | Read | Then try |
+|---|---|---|---|
+| 1 | The big picture and the rules | Sections 1–4 above, [Phase 0 architecture](docs/architecture/phase-0-architecture.md) | Explain the "four helpers" diagram out loud in 2 minutes |
+| 2 | Infrastructure as code | [Phase 1](docs/architecture/phase-1-infrastructure.md), [manual setup guide](docs/manual-setup-guide.md) | `make dev-plan` and read every line of the plan |
+| 3 | RAG: chunks, embeddings, search | [Phase 2](docs/architecture/phase-2-rag.md), [notes](docs/learning-notes/phase-2-concepts.md) | `make rag-dry-run`, then ask a manual question with `make agent-local` |
+| 4 | The agent and its tools | [Phase 3](docs/architecture/phase-3-agent.md), [Phase 4](docs/architecture/phase-4-dynamodb.md) | Read `application/agent/prompts.py` and find each rule in the tests |
+| 5 | Gateway and MCP | [Phase 5](docs/architecture/phase-5-gateway-mcp.md) | `make gateway-smoke` and follow one tool call end to end |
+| 6 | Memory | [Phase 6](docs/architecture/phase-6-memory.md) | `make memory-scenarios`; explain why mileage is never stored in memory |
+| 7 | The app and its trust boundary | [Phase 7](docs/architecture/phase-7-streamlit.md), [ADR-0018](docs/decisions/0018-local-ui-trust-boundary.md) | `make ui`, log a service, and press Confirm |
+| 8 | Measuring quality | [Phase 8](docs/architecture/phase-8-observability-evaluation.md), [evaluation report](docs/evaluation-report.md) | Open the CloudWatch dashboard; pick 3 failures in the report and explain each |
+| 9 | Why it's built this way | [Decisions (ADRs)](docs/decisions/) | For 5 ADRs, argue the rejected alternative, then say why it lost |
+
+**Tip:** the best test of understanding is changing something small and predicting the result first. Examples: lower `KB_MAX_DISTANCE`, remove a prompt rule, or turn the checks off with `AGENT_DETERMINISTIC_CHECKS=off`. Then run `make test` or a few eval cases and see if you were right.
+
+### B. Remaining work
+| Next step | Why | Effort |
+|---|---|---|
+| **Phase 9: final write-up**: cost report, cleanup guide, blog post | Finishes the project for a portfolio | Docs only |
+| **GitHub Actions pipeline**: lint, tests, Terraform validate, security and secret scans on every push; optional read-only `terraform plan` on pull requests (OIDC, no stored keys) | Proves on every change that everything still passes | Small; free on a public repo |
+| **Threat model** (one page): what an attacker could try, and which layer stops it | Shows the security thinking in one place | Docs only |
+| **Fix the open issue**: safety answers don't always search the manual ([report §6](docs/evaluation-report.md)) | The last known grounding gap | Small code change + eval |
+| **Prompt caching** | Input tokens are about 80% of model cost, and most of them are the same system prompt and tool list resent on every call, so this is the biggest cost saving | Small |
+| **Claude models** once account access works ([troubleshooting](docs/troubleshooting/bedrock-claude-access-denied.md)) | The originally planned model (ADR-0008); compare it with `make eval` | Config change + eval |
+| **Real sign-in** (Amazon Cognito) instead of the dev user picker | Needed before anyone else could use the app | Medium |
+| **More evaluation**: repeat runs per case, a poisoned-document test, cases from real conversations | Tighter numbers and fewer blind spots | Medium |
+
+### C. Before you step away
+- **Confirm the AWS alert email** (an SNS subscription link), or the alarms can't reach you.
+- **Not using it for a while?** `make dev-destroy-plan` then `make dev-destroy` stops all ongoing cost. Everything can be rebuilt from this repo with the steps in section 5.
 
 **Built with:** Amazon Bedrock AgentCore (Runtime, Gateway, Memory, Observability) · Bedrock Knowledge Bases · Amazon S3 Vectors · DynamoDB · Lambda · ECR · IAM · CloudWatch · AWS Budgets · NHTSA API · Python · Strands Agents · MCP · Streamlit · Docker · Terraform · pytest

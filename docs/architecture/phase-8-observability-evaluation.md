@@ -57,7 +57,7 @@ flowchart LR
 | C: Nova Pro + checks | 25/52 | 50/52 | 47/52 | 24/24 |
 
 - Writes and security were **5/5 and 6/6 for every setup in runs 2 and 3**. No case ever wrote a record.
-- Cost per question (model only): A $0.0042, C $0.0082. About 95% of input tokens are the system prompt and tool schemas, so **prompt caching is the main cost lever**.
+- Cost per question (model only): A $0.0042, C $0.0082. Input tokens are about 80% of model cost, and most are the system prompt and tool schemas resent on every model call, so **prompt caching is the main cost lever** (share not measured precisely).
 - Details, every finding and the grader corrections are in the [report](../evaluation-report.md).
 
 ## 5. Troubleshooting (actually hit)
